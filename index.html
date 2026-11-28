@@ -278,6 +278,95 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #pad .cms small{font-size:12px}
 #pad .cmems{padding:0 0 4px}
 #pad .cgrid button{font-size:28px;border-radius:14px}
+/* ---------- Think Jotter: Info panel + answers on the scrap paper page ---------- */
+body.padon .app{max-width:1180px}
+.tj{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;position:relative;--tj-jot:#E0A100;--tj-sq:#14A3A3;--tj-scr:#E0576F;--tj-calc:#9B59D6}
+.tj.closed{grid-template-columns:44px minmax(0,1fr)}
+.tjw{min-width:0}
+.tji{background:var(--card);border:2px solid var(--blue);border-radius:14px;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;min-height:200px;box-sizing:border-box}
+.tji::-webkit-scrollbar{display:none}
+.tj.closed .tji>*{display:none!important}
+.tj.closed .tji>.tjrail{display:flex!important}
+.tjrail{display:none;flex:1;flex-direction:column;align-items:center;gap:10px;padding:12px 0;border:0;background:var(--blue);color:#fff;font:800 16px var(--display);cursor:pointer}
+.tjrail b{writing-mode:vertical-rl}
+.tjrail small{writing-mode:vertical-rl;font:700 12px var(--body);opacity:.9}
+.tjh{background:var(--blue);color:#fff;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;position:sticky;top:0;z-index:2}
+.tjh b{font:800 18px var(--display)}
+.tjh small{font:700 12px var(--body);opacity:.9}
+.tjh button{font:700 12px var(--body);padding:5px 8px;border-radius:9px;border:2px solid #fff;background:transparent;color:#fff;white-space:nowrap;cursor:pointer}
+.tjshot{margin:8px 10px 2px;position:relative}
+.tjdrop{width:100%;min-height:68px;border:2px dashed var(--line);border-radius:12px;background:var(--paper);color:var(--soft);font:700 14px var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;cursor:pointer}
+.tjdrop small{font-weight:400;font-size:12px}
+.tjdrop.over{border-color:var(--blue);color:var(--blue)}
+.tjshot img{display:block;width:100%;max-height:160px;object-fit:contain;object-position:top;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;box-sizing:border-box}
+.tjshot.big img{max-height:none;cursor:zoom-out}
+.tjshot .rm{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:0;background:var(--bad);color:#fff;font:700 17px var(--body);cursor:pointer}
+.tjg{padding:4px 10px 6px;border-top:2px solid var(--line)}
+.tjg h3{display:flex;align-items:center;gap:7px;font:800 16px var(--display);margin:6px 0 2px}
+.tjg h3 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;flex:none}
+.tjq{margin-left:auto;font:700 11px var(--body);padding:4px 8px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--blue);cursor:pointer;white-space:nowrap}
+.tjq[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tjit{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:start;padding:5px 0;border-top:1px dashed var(--line)}
+.tjg h3+.tjit{border-top:0}
+.tjtk{width:24px;height:24px;border:2px solid var(--line);border-radius:7px;background:none;color:transparent;font-size:14px;display:grid;place-items:center;padding:0;margin-top:3px;cursor:pointer}
+.tjit.trap .tjtk{border-color:var(--gold)}
+.tjit.on .tjtk{background:var(--good);border-color:var(--good);color:#fff}
+.tjqt{font-weight:700;font-size:15px;line-height:1.25;padding-top:4px}
+.tjqt small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.tjit.on .tjqt{color:var(--soft)}
+.tjn{grid-column:2;width:100%;box-sizing:border-box;resize:none;overflow:hidden;font:700 21px/27px var(--hand);color:var(--blue);border:0;border-bottom:2px solid var(--grid);background:transparent;padding:3px 2px;min-height:34px;outline:none}
+.tjn:focus{border-bottom-color:var(--blue)}
+.tjuc{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;padding:5px 0 2px}
+.tjuc button{font:700 13px var(--body);padding:4px 8px;border-radius:9px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:32px;cursor:pointer}
+.tjuc button.w{flex-basis:100%}
+.tjuc button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2A1D00}
+.tjcl{display:none;grid-column:1/-1;align-items:baseline;gap:8px;text-align:left;border:0;background:none;padding:2px;border-radius:8px;color:var(--blue);font:700 21px/1.2 var(--hand);cursor:pointer}
+.tjcl span{white-space:pre-line}
+.tjcl b{font:800 14px var(--body);color:var(--good);width:20px;text-align:center;flex:none}
+.tjcl.empty{color:var(--soft);font:700 14px var(--body)}
+.tjcl.empty b{color:var(--gold-d)}
+.tjit.col{padding:1px 0;border-top:0}
+.tjit.col>*{display:none}
+.tjit.col>.tjcl{display:flex}
+.tjmore{position:sticky;bottom:6px;align-self:center;margin-top:auto;width:28px;height:28px;padding:0;border-radius:50%;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 12px/1 var(--body);flex:none;opacity:.85;cursor:pointer}
+.tjmore[hidden]{display:none}
+#pad .wtabs button[data-t="1"]{--c:var(--tj-jot)}#pad .wtabs button[data-t="2"]{--c:var(--tj-sq)}#pad .wtabs button[data-t="0"]{--c:var(--tj-scr)}#pad .wtabs button[data-t="3"]{--c:var(--tj-calc)}
+#pad .wtabs [aria-selected="true"]{background:var(--c);color:#14182A}
+#pad .work[data-t="1"] .wpaper{border-color:var(--tj-jot)}#pad .work[data-t="2"] .wpaper{border-color:var(--tj-sq)}#pad .work[data-t="0"] .wpaper{border-color:var(--tj-scr)}#pad .work[data-t="3"] .wpaper{border-color:var(--tj-calc)}
+.tja{margin-top:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;display:grid;gap:6px;--tj-jot:#E0A100;--tj-sq:#14A3A3;--tj-scr:#E0576F;--tj-calc:#9B59D6}
+.tjar{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:center}
+.tjar>b{font:800 17px var(--display)}
+.tjab{display:flex;flex-direction:column;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:11px;padding:3px 8px 4px;min-width:0;cursor:text}
+.tjab:focus-within{outline:3px solid var(--c);outline-offset:1px}
+.tjab span{font-size:12px;font-weight:700}
+.tjab div{display:flex;align-items:baseline;gap:3px}
+.tjab input{flex:1;min-width:0;width:100%;font:700 24px/1.15 var(--hand);color:var(--blue);border:0;background:transparent;padding:0;outline:none}
+.tjab i{font:700 17px var(--body);font-style:normal;white-space:nowrap}
+.tjab i:empty{display:none}
+.tjnote{font-size:14px;font-weight:700;background:var(--sel);border-left:4px solid var(--gold);padding:5px 9px;border-radius:8px}
+.tjnote[hidden]{display:none}
+.tjmatch{font-size:14px;font-weight:700;padding:5px 9px;border-radius:8px}
+.tjmatch:empty{display:none}
+.tjmatch.ok{background:var(--good-bg);color:var(--good)}
+.tjmatch.no{background:var(--bad-bg);color:var(--bad)}
+.tjs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:2px dashed var(--line);padding-top:6px}
+.tjs>b{font:800 16px var(--display)}
+.tjyn{display:inline-flex;border:2px solid var(--line);border-radius:11px;overflow:hidden}
+.tjyn button{font:700 14px var(--body);padding:7px 14px;border:0;background:var(--paper);color:var(--soft);cursor:pointer}
+.tjyn button+button{border-left:2px solid var(--line)}
+.tjyn [data-s="y"][aria-pressed="true"]{background:var(--good-bg);color:var(--good)}
+.tjyn [data-s="n"][aria-pressed="true"]{background:var(--sel);color:var(--ink)}
+.tjsn{font-size:13px;color:var(--soft)}
+.tjnew{margin-left:auto;font:700 13px var(--body);padding:7px 12px;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
+.tjnew.sure{background:var(--bad);color:#fff}
+.wsel{justify-content:flex-end;align-items:center}
+.wsel[hidden]{display:none}
+.wsel .tip{font-size:12px;font-weight:700;color:var(--soft);margin-right:auto;white-space:nowrap}
+.wchip.keep{background:var(--good);border-color:var(--good);color:#fff}
+@media (max-width:640px){.tj,.tj.closed{grid-template-columns:40px minmax(0,1fr)}
+  .tj:not(.closed) .tji{position:absolute;left:0;top:0;z-index:20;width:min(320px,88%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .tj:not(.closed)::before{content:"";grid-column:1}
+  .tjar{grid-template-columns:repeat(2,minmax(0,1fr))}.tjar>b{grid-column:1/-1}}
 .mode.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;border-color:var(--blue)}
 .mode.wide svg{width:34px;height:34px;flex:none}
 .mode.wide div{display:flex;flex-direction:column;gap:2px}
@@ -1503,7 +1592,8 @@ function workHTML(calcQ,pad){
   const tabs=`<div class="wtabs" role="tablist" id="wtabs"><button type="button" role="tab" data-t="1">${pad?'':'📝 '}Jotter</button><button type="button" role="tab" data-t="2">${pad?'':'▦ '}Squares</button><button type="button" role="tab" data-t="0">${pad?'':'✏️ '}Scribble</button>${calcQ?`<button type="button" role="tab" data-t="3" class="ctab">${pad?'':'🧮 '}Calc</button>`:''}</div>`;
   return `<div class="work" id="work">${pad?`<div class="padbar"><button class="homebtn" id="padHome" aria-label="Back to home"><img src="icons/icon.svg" alt="" width="30" height="30"></button>${tabs}</div>`:tabs}
 <div class="wbox"><div class="wpaper" id="wpaper"></div><div class="wscroll" id="wscroll" hidden role="scrollbar" aria-label="Scroll the paper" aria-orientation="vertical"><div class="wthumb" id="wthumb"></div></div></div>
-<div class="wtools" id="wtools"><button type="button" class="wchip on" data-m="pen">✏️ Pen</button><button type="button" class="wchip" data-m="rub">🧽 Rubber</button><button type="button" class="wchip" data-m="move">✋ Scroll</button><button type="button" class="wchip" data-a="undo">↶ Undo</button><button type="button" class="wchip" data-a="clr">Clear</button></div>
+<div class="wtools" id="wtools"><button type="button" class="wchip on" data-m="pen">✏️ Pen</button><button type="button" class="wchip" data-m="rub">🧽 Rubber</button><button type="button" class="wchip" data-m="lasso">◌ Lasso</button><button type="button" class="wchip" data-m="move">✋ Scroll</button><button type="button" class="wchip" data-a="undo">↶ Undo</button><button type="button" class="wchip" data-a="clr">Clear</button></div>
+<div class="wtools wsel" id="wsel" hidden><span class="tip">Drag to move · corner to resize</span><button type="button" class="wchip" data-s="small">− Smaller</button><button type="button" class="wchip" data-s="big">+ Bigger</button><button type="button" class="wchip keep" data-s="keep">Keep only this</button><button type="button" class="wchip" data-s="done">Done</button></div>
 <div class="wkeys" id="wkeys" hidden></div></div>`}
 function wrapNums(el){
   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -1512,38 +1602,135 @@ function wrapNums(el){
     f.innerHTML=esc(n.nodeValue).replace(/\d[\d,]*(?:\.\d+)?/g,m=>`<span class="tn" data-n="${m.replace(/,/g,'')}">${m}</span>`);n.replaceWith(...f.childNodes)});
 }
 function wireWork(calcQ){
-  Object.assign(W,{strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});wcv.classList.remove('move');
+  Object.assign(W,{strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1,sy:0,lsel:null,lasso:null,drag:null});wcv.classList.remove('move');
   const qp=$('qpanel');if(qp){if(!qp.querySelector('.tn'))wrapNums(qp.querySelector('.q'));
   qp.onclick=e=>{const t=e.target.closest('.tn');if(t&&W.tab===1)jot(' '+t.dataset.n+' ')}}
   $('wtabs').onclick=e=>{const b=e.target.closest('button');if(b)wtab(+b.dataset.t)};
   $('wtools').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.m){W.mode=b.dataset.m;$('wtools').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));wcv.classList.toggle('move',W.mode==='move');$('wpaper').classList.toggle('locked',W.mode!=='move')}
-    else if(b.dataset.a==='undo'){W.strokes.pop();redrawCv()}else{W.strokes=[];W.extra=0;sizeCv()}};
+    if(b.dataset.m)wmode(b.dataset.m);
+    else if(b.dataset.a==='undo'){W.strokes.pop();W.lsel=null;redrawCv()}else if(b.dataset.a==='clr'){W.strokes=[];W.extra=0;W.lsel=null;sizeCv()}};
+  $('wsel').onclick=e=>{const b=e.target.closest('button');if(!b||!W.lsel)return;const a=b.dataset.s;
+    if(a==='small'||a==='big'){const bb=wbbox();wscale(a==='small'?.8:1.25,(bb.x0+bb.x1)/2,(bb.y0+bb.y1)/2,wsnap())}
+    else{if(a==='keep')W.strokes=W.strokes.filter((_,i)=>W.lsel.has(i));W.lsel=null;wmode('pen');wselShow()}
+    redrawCv()};
   tapKeys($('wkeys'),b=>(W.tab===1?jot:sqKey)(b.dataset.k));
   wireScroll();
   wtab(calcQ?3:1);
 }
 /* Scrap paper page: same tools, no question. Working is kept until you clear it. */
 let PADW=null;
-const PADK=['strokes','extra','jl','jc','cells','lines','signs','sel','tab'];
-function padSave(){PADW={};PADK.forEach(k=>PADW[k]=W[k])}
+const PADK=['strokes','extra','jl','jc','cells','lines','signs','sel','tab','sy'];
+function padSave(){if(W.tab===0&&$('wpaper'))W.sy=$('wpaper').scrollTop;W.lsel=null;PADW={};PADK.forEach(k=>PADW[k]=W[k])}
 function openPad(){
-  show('pad');$('pad').innerHTML=workHTML(true,true);
+  show('pad');$('pad').innerHTML=`<div class="tj" id="tj">${tjHTML()}<div class="tjw">${workHTML(true,true)}</div></div>${tjAnsHTML()}`;
   wireWork(true);
   if(PADW)PADK.forEach(k=>W[k]=PADW[k]);
   $('padHome').onclick=goHome;
+  tjWire();
   wtab(PADW?PADW.tab:1);
 }
+/* ---------- Think Jotter: Info questions + answers around the scrap paper ----------
+   Info (left) holds short questions with a line each for your own notes; ticked ones
+   fold down to just the note. Answers (bottom) has one box per tool and checks they match. */
+const TJK='mbThink1';
+const TJI=[[0,'nums','Numbers + units','',0],[0,'keys','Key words?','each · both · and · of',1],[0,'unit','Answer in?','pick one, every time',1],
+  [1,'many','How many?','2 days = × 2',1],[1,'mixed','Units or time mixed?','',1],[1,'sum','The sum','',0],
+  [2,'size','Size make sense?','',1],[2,'rev','Reverse it','',0]];
+const TJG=['Asking','Solve','Check'];
+const TJU=['£','p','mm','cm','m','km','m²','cm³','m³','g','kg','ml','litres','miles','mph','hours','mins','%','Just a number'];
+const TJA=[['jot','📝 Jotter','var(--tj-jot)'],['sq','▦ Squares','var(--tj-sq)'],['scr','✏️ Scribble','var(--tj-scr)'],['calc','🧮 Calc','var(--tj-calc)']];
+const tjNew=c=>({n:{},t:[],fo:[],go:[0,0,0],a:{},sense:'',img:'',closed:c});
+let TJ=null;try{TJ=JSON.parse(localStorage.getItem(TJK))}catch(e){}
+if(!TJ||typeof TJ!=='object')TJ=tjNew(innerWidth<640?1:0);
+const tjSave=()=>{try{localStorage.setItem(TJK,JSON.stringify(TJ))}catch(e){}};
+let tjHook=null;
+function tjHTML(){
+  return `<aside class="tji" id="tji"><div class="tjh"><span><b>Info</b> <small id="tjProg"></small></span><span><button type="button" id="tjAll">Open all</button> <button type="button" id="tjHide" aria-label="Hide Info">⇤ Hide</button></span></div>
+<button type="button" class="tjrail" id="tjRail" aria-label="Open Info"><span>▸</span><b>Info</b><small id="tjProg2"></small></button>
+<div class="tjshot" id="tjShot"></div><input type="file" id="tjFile" accept="image/*" hidden>
+${TJG.map((g,gi)=>`<div class="tjg"><h3><i>${gi+1}</i>${g}<button type="button" class="tjq" data-g="${gi}">Questions ▾</button></h3>${TJI.map((it,i)=>it[0]!==gi?'':`<div class="tjit${it[4]?' trap':''}" data-i="${i}"><button type="button" class="tjtk" aria-label="Tick ${it[2]}">✓</button><div class="tjqt">${it[2]}${it[3]?`<small>${it[3]}</small>`:''}</div>${it[1]==='unit'?`<div class="tjuc">${TJU.map(u=>`<button type="button" data-u="${u}"${u.length>6?' class="w"':''}>${u}</button>`).join('')}</div>`:`<textarea class="tjn" rows="1" data-k="${it[1]}" aria-label="${it[2]}"></textarea>`}<button type="button" class="tjcl" aria-label="Open ${it[2]}"><b></b><span></span></button></div>`).join('')}</div>`).join('')}
+<button type="button" class="tjmore" id="tjMore" aria-label="Scroll Info" hidden>▾</button></aside>`}
+function tjAnsHTML(){
+  return `<div class="tja" id="tja"><div class="tjar"><b>Answers</b>${TJA.map(([k,l,c])=>`<label class="tjab" style="--c:${c}"><span>${l}</span><div><i class="pre"></i><input data-a="${k}" placeholder="?" autocomplete="off" aria-label="${l} answer"><i class="suf"></i></div></label>`).join('')}</div>
+<div class="tjnote" id="tjNoUnit">Pick the unit in Info ① <b>Answer in?</b> first.</div><div class="tjmatch" id="tjMatch"></div>
+<div class="tjs"><b>Does it make sense?</b><div class="tjyn"><button type="button" data-s="y">Yes</button><button type="button" data-s="n">Not sure</button></div><span class="tjsn" id="tjSn"></span><button type="button" class="tjnew" id="tjNew">New question</button></div></div>`}
+const tjNum=v=>{const m=String(v||'').replace(/,/g,'').match(/-?\d*\.?\d+/);return m?Math.round(parseFloat(m[0])*100)/100:null};
+function tjAns(){if(!$('tja'))return;const u=(TJ.n.unit||'').trim(),unit=u==='Just a number'?'':u;
+  $('tja').querySelectorAll('[data-a]').forEach(i=>{if(document.activeElement!==i)i.value=TJ.a[i.dataset.a]||'';const v=i.value,w=i.parentElement;
+    w.querySelector('.pre').textContent=unit==='£'&&!v.includes('£')?'£':'';w.querySelector('.suf').textContent=unit&&unit!=='£'&&!v.includes(unit)?unit:''});
+  $('tjNoUnit').hidden=!!u;
+  const nums=TJA.map(([k])=>tjNum(TJ.a[k])).filter(v=>v!=null),m=$('tjMatch');m.className='tjmatch';m.textContent='';
+  if(nums.length>=2){const ok=nums.every(v=>v===nums[0]);m.classList.add(ok?'ok':'no');m.textContent=ok?`✓ ${nums.length} answers match`:"✗ Answers don't match. Check again."}
+  $('tja').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',TJ.sense===b.dataset.s));
+  $('tjSn').textContent=TJ.sense==='n'?"Picture it. Is it about as big as you'd expect?":TJ.sense==='y'?'Nice. Say it as a sentence.':''}
+function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tjit')];
+  ['n','t','fo','go','a'].forEach(k=>{if(!TJ[k])TJ[k]=k==='n'||k==='a'?{}:k==='go'?[0,0,0]:[]});
+  const col=i=>!!TJ.t[i]&&!TJ.fo[i]&&!TJ.go[TJI[i][0]];
+  const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px'};
+  const more=()=>{const b=$('tjMore');if(!b)return;const over=ti.scrollHeight>ti.clientHeight+4,hide=!over||!!TJ.closed;if(b.hidden!==hide)b.hidden=hide;
+    const end=ti.scrollTop+ti.clientHeight>=ti.scrollHeight-4,t=end?'▴':'▾';if(b.textContent!==t)b.textContent=t};
+  function paint(){tj.classList.toggle('closed',!!TJ.closed);
+    its.forEach((el,i)=>{const k=TJI[i][1],v=(TJ.n[k]||'').trim();el.classList.toggle('on',!!TJ.t[i]);el.classList.toggle('col',col(i));
+      const c=el.querySelector('.tjcl');c.classList.toggle('empty',!v);c.querySelector('b').textContent=TJ.t[i]?'✓':'○';c.querySelector('span').textContent=v||TJI[i][2];
+      const n=el.querySelector('.tjn');if(n&&document.activeElement!==n)n.value=TJ.n[k]||'';
+      el.querySelectorAll('.tjuc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===v))});
+    tj.querySelectorAll('.tjq').forEach(b=>{const o=!!TJ.go[+b.dataset.g];b.setAttribute('aria-pressed',o);b.textContent=o?'Questions ▴':'Questions ▾'});
+    $('tjAll').textContent=its.some((e,i)=>col(i))?'Open all':'Collapse all';
+    const d=its.filter((e,i)=>TJ.t[i]).length;$('tjProg').textContent=`· ${d} of ${its.length}`;$('tjProg2').textContent=`${d}/${its.length}`;
+    tjAns();requestAnimationFrame(()=>{its.forEach(e=>{const n=e.querySelector('.tjn');if(n&&n.offsetParent)grow(n)});fitWork();more()})}
+  const tick=(i,on)=>{TJ.t[i]=on?1:0;TJ.fo[i]=0;tjSave();paint()};
+  its.forEach((el,i)=>{const k=TJI[i][1];
+    el.querySelector('.tjtk').onclick=()=>tick(i,!TJ.t[i]);
+    el.querySelector('.tjcl').onclick=()=>{TJ.fo[i]=1;tjSave();paint();const n=el.querySelector('.tjn');if(n)setTimeout(()=>n.focus(),0)};
+    const n=el.querySelector('.tjn');
+    if(n){n.oninput=()=>{TJ.n[k]=n.value;grow(n);tjSave()};
+      n.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();n.blur()}};
+      n.onchange=()=>{if(n.value.trim()&&!TJ.t[i])tick(i,1)}}
+    el.querySelectorAll('.tjuc button').forEach(b=>b.onclick=()=>{TJ.n.unit=b.dataset.u;tick(i,1)})});
+  tj.querySelectorAll('.tjq').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;TJ.go[g]=TJ.go[g]?0:1;if(!TJ.go[g])TJI.forEach((it,i)=>{if(it[0]===g)TJ.fo[i]=0});tjSave();paint()});
+  $('tjAll').onclick=()=>{const any=its.some((e,i)=>col(i));TJ.go=any?[1,1,1]:[0,0,0];TJ.fo=[];tjSave();paint()};
+  $('tjHide').onclick=()=>{TJ.closed=1;tjSave();paint()};
+  $('tjRail').onclick=()=>{TJ.closed=0;tjSave();paint()};
+  $('tjMore').onclick=()=>{if($('tjMore').textContent==='▴')ti.scrollTo({top:0,behavior:'smooth'});else ti.scrollBy({top:ti.clientHeight*.7,behavior:'smooth'})};
+  ti.onscroll=more;
+  /* question screenshot */
+  const shot=$('tjShot'),file=$('tjFile');
+  const paintShot=()=>{shot.classList.remove('big');shot.innerHTML=TJ.img?`<img alt="The question" src="${TJ.img}"><button type="button" class="rm" aria-label="Remove the question picture">×</button>`
+    :'<button type="button" class="tjdrop">📷 Add the question<small>Paste (Ctrl+V), drop, or tap to choose</small></button>';fitWork()};
+  tjImg=f=>{if(!f||!/^image\//.test(f.type))return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);TJ.img=c.toDataURL('image/jpeg',.82);tjSave();paintShot()};im.src=r.result};r.readAsDataURL(f)};
+  shot.onclick=e=>{if(e.target.closest('.rm')){TJ.img='';tjSave();paintShot()}else if(e.target.closest('.tjdrop'))file.click();else if(e.target.tagName==='IMG')shot.classList.toggle('big')};
+  file.onchange=()=>{tjImg(file.files[0]);file.value=''};
+  shot.ondragover=e=>{e.preventDefault();const d=shot.querySelector('.tjdrop');if(d)d.classList.add('over')};
+  shot.ondragleave=()=>{const d=shot.querySelector('.tjdrop');if(d)d.classList.remove('over')};
+  shot.ondrop=e=>{e.preventDefault();tjImg(e.dataTransfer.files[0])};
+  /* answers */
+  $('tja').querySelectorAll('[data-a]').forEach(i=>i.oninput=()=>{TJ.a[i.dataset.a]=i.value;tjSave();tjAns()});
+  $('tja').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{TJ.sense=TJ.sense===b.dataset.s?'':b.dataset.s;tjSave();tjAns()});
+  tjHook=v=>{TJ.a.calc=String(v);tjSave();tjAns()};
+  const nb=$('tjNew');let arm;
+  nb.onclick=()=>{if(!nb.classList.contains('sure')){nb.classList.add('sure');nb.textContent='Tap again to clear';arm=setTimeout(()=>{nb.classList.remove('sure');nb.textContent='New question'},3000);return}
+    clearTimeout(arm);nb.classList.remove('sure');nb.textContent='New question';TJ=tjNew(TJ.closed);tjSave();
+    Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
+    ti.scrollTop=0;paintShot();paint();wtab(W.tab)};
+  paintShot();paint()}
+let tjImg=()=>{};
+document.addEventListener('paste',e=>{if($('pad').hidden||!$('tjShot'))return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();tjImg(it.getAsFile())}});
 function restoreCalc(){const ci=document.querySelector('.cpad-in');if(ci&&ci.parentElement!==$('cpad'))$('cpad').appendChild(ci)}
-function wtab(t){W.tab=t;const p=$('wpaper');
+function wtab(t){if(W.tab===0&&$('wpaper')&&$('wpaper').querySelector('canvas'))W.sy=$('wpaper').scrollTop;W.lsel=null;W.lasso=null;W.drag=null;W.tab=t;const p=$('wpaper');$('work').dataset.t=t;
   $('wtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t));
-  $('wtools').hidden=t!==0;$('wscroll').hidden=t!==0;$('wkeys').hidden=!(t===1||t===2);if(t===1||t===2)$('wkeys').innerHTML=keysHTML(t);if($('qpanel'))$('qpanel').classList.toggle('tap',t===1);
+  wselShow(true);$('wscroll').hidden=t!==0;$('wkeys').hidden=!(t===1||t===2);if(t===1||t===2)$('wkeys').innerHTML=keysHTML(t);if($('qpanel'))$('qpanel').classList.toggle('tap',t===1);
   p.classList.toggle('locked',t===0&&W.mode!=='move');restoreCalc();p.innerHTML='';p.scrollTop=0;
   if(t===0){p.append(wcv,wmore)}else if(t===1){p.innerHTML='<div class="wlines" id="wlines"></div>';drawJ()}
   else if(t===2){p.innerHTML='<p class="sqhint">Type a number, then <b>+ − × ÷</b> starts the next row. <b>=</b> draws the answer line.</p><div class="wgrid" id="wgrid"></div>';drawSq()}else{p.appendChild(document.querySelector('.cpad-in'));cshow()}
-  fitWork()}
+  fitWork();if(t===0){p.scrollTop=W.sy||0;wthumb()}}
+function wmode(m){W.mode=m;$('wtools').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));wcv.classList.toggle('move',m==='move');$('wpaper').classList.toggle('locked',m!=='move')}
+function wselShow(noFit){const on=!!W.lsel&&W.tab===0;$('wsel').hidden=!on;$('wtools').hidden=W.tab!==0||on;if(!noFit)fitWork()}
 function fitWork(){const p=$('wpaper');if(!p)return;
-  if(!$('pad').hidden){let below=8;['wtools','wkeys'].forEach(id=>{const e=$(id);if(e&&!e.hidden)below+=e.offsetHeight+6});
+  if(!$('pad').hidden){let below=8;['wtools','wsel','wkeys'].forEach(id=>{const e=$(id);if(e&&!e.hidden)below+=e.offsetHeight+6});
+    const ta=$('tja'),ti=$('tji');if(ta)below+=ta.offsetHeight+8;
+    if(ti)ti.style.height=Math.max(200,Math.floor(window.innerHeight-ti.getBoundingClientRect().top-(ta?ta.offsetHeight+16:8)))+'px';
     p.style.height=Math.max(W.tab===3?300:160,Math.floor(window.innerHeight-p.getBoundingClientRect().top-below))+'px';if(W.tab===0)sizeCv();return}
   if($('play').hidden)return;
   if(!$('play').classList.contains('wm')){const h=window.innerHeight-(p.getBoundingClientRect().top+window.scrollY)-12-($('wtools').hidden?0:$('wtools').offsetHeight+8)-($('wkeys').hidden?0:$('wkeys').offsetHeight+8)-$('dock').offsetHeight;
@@ -1567,14 +1754,42 @@ function wireScroll(){const p=$('wpaper'),s=$('wscroll');let off=null;
 function sizeCv(){const p=$('wpaper');if(!p||W.tab!==0)return;const w=p.clientWidth,h=Math.max(p.clientHeight-48,120)+W.extra,d=window.devicePixelRatio||1;if(!w)return;
   wcv.style.height=h+'px';wcv.width=w*d;wcv.height=h*d;wcx.setTransform(d,0,0,d,0,0);redrawCv();wthumb()}
 function redrawCv(){const css=getComputedStyle(document.documentElement);wcx.clearRect(0,0,wcv.width,wcv.height);
-  if(!W.strokes.length&&!W.cur){wcx.fillStyle=css.getPropertyValue('--soft');wcx.font='600 26px Caveat, cursive';wcx.fillText('Draw your working here…',16,40);return}
+  if(!W.strokes.length&&!W.cur&&!W.lasso){wcx.fillStyle=css.getPropertyValue('--soft');wcx.font='600 26px Caveat, cursive';wcx.fillText('Draw your working here…',16,40);return}
   const ink=css.getPropertyValue('--ink');
+  if(W.lsel){wcx.strokeStyle='#E0576F';wcx.globalAlpha=.35;wcx.lineWidth=12;wcx.lineCap=wcx.lineJoin='round';
+    W.lsel.forEach(i=>{const s=W.strokes[i];if(!s)return;wcx.beginPath();s.p.forEach((q,j)=>j?wcx.lineTo(q[0],q[1]):wcx.moveTo(q[0],q[1]));wcx.stroke()});wcx.globalAlpha=1}
   for(const s of [...W.strokes,W.cur].filter(Boolean)){wcx.globalCompositeOperation=s.rub?'destination-out':'source-over';wcx.strokeStyle=ink;wcx.lineWidth=s.rub?22:3.5;wcx.lineCap=wcx.lineJoin='round';wcx.beginPath();s.p.forEach((q,i)=>i?wcx.lineTo(q[0],q[1]):wcx.moveTo(q[0],q[1]));if(s.p.length===1)wcx.lineTo(s.p[0][0]+.1,s.p[0][1]);wcx.stroke()}
-  wcx.globalCompositeOperation='source-over'}
+  wcx.globalCompositeOperation='source-over';
+  if(W.lsel){const b=wbbox();wcx.setLineDash([5,5]);wcx.lineWidth=1.5;wcx.strokeStyle='#E0576F';wcx.strokeRect(b.x0-LP,b.y0-LP,b.x1-b.x0+LP*2,b.y1-b.y0+LP*2);wcx.setLineDash([]);wcx.fillStyle='#E0576F';wcx.fillRect(b.x1+LP-LH/2,b.y1+LP-LH/2,LH,LH)}
+  if(W.lasso){wcx.setLineDash([6,6]);wcx.lineWidth=2;wcx.strokeStyle=ink;wcx.beginPath();W.lasso.forEach((q,i)=>i?wcx.lineTo(q[0],q[1]):wcx.moveTo(q[0],q[1]));wcx.closePath();wcx.stroke();wcx.setLineDash([])}}
+/* Lasso: loop round some working, then move it, shrink it, or keep only it */
+const LP=10,LH=20;
+function wbbox(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;W.lsel.forEach(i=>W.strokes[i].p.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}));return{x0,y0,x1,y1}}
+const wsnap=()=>new Map([...W.lsel].map(i=>[i,W.strokes[i].p.map(q=>[...q])]));
+function wscale(k,ax,ay,o){o.forEach((pts,i)=>{W.strokes[i].p=pts.map(([x,y])=>[ax+(x-ax)*k,ay+(y-ay)*k])})}
+const inPoly=([x,y],poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
 const wpt=e=>{const r=wcv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-wcv.onpointerdown=e=>{if(W.mode==='move')return;wcv.setPointerCapture(e.pointerId);W.cur={rub:W.mode==='rub',p:[wpt(e)]};redrawCv()};
-wcv.onpointermove=e=>{if(W.cur){W.cur.p.push(wpt(e));redrawCv()}};
-wcv.onpointerup=wcv.onpointercancel=()=>{if(W.cur){W.strokes.push(W.cur);W.cur=null;redrawCv()}};
+wcv.onpointerdown=e=>{if(W.mode==='move')return;wcv.setPointerCapture(e.pointerId);const p=wpt(e);
+  if(W.lsel){const b=wbbox();
+    if(Math.abs(p[0]-(b.x1+LP))<=LH&&Math.abs(p[1]-(b.y1+LP))<=LH)W.drag={k:'size',p,b,o:wsnap()};
+    else if(p[0]>=b.x0-LP&&p[0]<=b.x1+LP&&p[1]>=b.y0-LP&&p[1]<=b.y1+LP)W.drag={k:'move',p,o:wsnap()};
+    else{W.lsel=null;wselShow();redrawCv()}
+    return}
+  if(W.mode==='lasso'){W.lasso=[p];redrawCv();return}
+  W.cur={rub:W.mode==='rub',p:[p]};redrawCv()};
+wcv.onpointermove=e=>{const q=wpt(e);
+  if(W.drag){const d=W.drag,dx=q[0]-d.p[0],dy=q[1]-d.p[1];
+    if(d.k==='move')d.o.forEach((pts,i)=>{W.strokes[i].p=pts.map(([x,y])=>[x+dx,y+dy])});
+    else{const b=d.b,w=b.x1-b.x0+LP,h=b.y1-b.y0+LP;wscale(Math.max(.15,((w+dx)/w+(h+dy)/h)/2),b.x0,b.y0,d.o)}
+    redrawCv();return}
+  if(W.lasso){W.lasso.push(q);redrawCv();return}
+  if(W.cur){W.cur.p.push(q);redrawCv()}};
+wcv.onpointerup=wcv.onpointercancel=()=>{
+  if(W.drag){W.drag=null;return}
+  if(W.lasso){const poly=W.lasso,got=new Set();W.lasso=null;
+    if(poly.length>4)W.strokes.forEach((s,i)=>{if(s.rub)return;const n=s.p.filter(q=>inPoly(q,poly)).length;if(n/s.p.length>=.6)got.add(i)});
+    W.lsel=got.size?got:null;wselShow();redrawCv();return}
+  if(W.cur){W.strokes.push(W.cur);W.cur=null;redrawCv()}};
 function putAns(n){const i=$('typeIn');if(!i||i.disabled)return;i.value=n;i.dispatchEvent(new Event('input'))}
 function jot(k){const jl=W.jl,L=W.jc=Math.min(W.jc||0,jl.length-1);
   if(k==='↵'){jl.splice(L+1,0,'');W.jc=L+1}
@@ -1665,7 +1880,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.14.3',VDATE='20 Nov 2026';
+const VERSION='1.15.0',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
@@ -1738,7 +1953,7 @@ function cpress(k){
       $('cprev').textContent=n+' → M'+(i+1);cx=String(n);cjust=true}catch(_){$('cprev').textContent=cx?'Check the sum':'Nothing to save'}}
   else if(k==='MC'){cmem=[null,null,null];memSave();$('cprev').textContent='Memories cleared'}
   else if(k==='='){try{let v=cmath(cx);if(!isFinite(v))throw 0;
-      v=+v.toFixed(8);$('cprev').textContent=cx+' =';cx=String(v);cjust=true}catch(_){$('cprev').textContent='Check the sum';}}
+      v=+v.toFixed(8);$('cprev').textContent=cx+' =';cx=String(v);cjust=true;if(tjHook&&!$('pad').hidden)tjHook(v)}catch(_){$('cprev').textContent='Check the sum';}}
   else{k=CFN[k]||k;if(cjust&&/[0-9.(π√-]/.test(k)){cx='';$('cprev').textContent=''}cjust=false;cx+=k;crun()}
   cshow();
 }
@@ -1750,7 +1965,7 @@ function calcOpen(o){const c=$('cpad');c.hidden=!o;document.body.classList.toggl
   if(o){c.style.bottom=$('dock').offsetHeight+'px';cshow();document.querySelector('.app').style.paddingBottom=(c.offsetHeight+$('dock').offsetHeight+20)+'px'}else document.querySelector('.app').style.paddingBottom=''}
 $('calcBtn').onclick=()=>calcOpen($('cpad').hidden);
 document.addEventListener('keydown',e=>{
-  const inInput=document.activeElement&&document.activeElement.tagName==='INPUT';
+  const inInput=document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
   const wp=$('wpaper'),workOn=wp&&wp.offsetParent!==null&&!document.querySelector('dialog[open]');
   /* PC keyboard: number keys type into Jotter and Squares too */
   if(workOn&&(W.tab===1||W.tab===2)&&!inInput&&!e.ctrlKey&&!e.metaKey&&!e.altKey){

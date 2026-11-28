@@ -24,6 +24,7 @@ Bite-size maths practice for **Functional Skills Maths Level 2**. Do 3–15 minu
 - **Squares builds itself**: + − × ÷ starts the next row with the sign next to the number, = draws a line that only covers the columns used, and a "Use answer" button on the left puts the answer in the box (or picks the matching option)
 - **Short pick 'em answers** show 2 × 2
 - **Scrap paper** on home: Jotter, Squares, Scribble and Calc on a full-screen page for any working out. Your working is kept until you clear it
+- **Think Jotter** (on the Scrap paper page): an **Info** panel down the left with short questions (numbers, key words, answer unit, how many, traps, the sum, size check, reverse it) and a line for your own notes. Ticked ones fold down to just your note; **Hide** folds Info to a thin strip. Add a **screenshot of the question** (paste, drop or choose). **Answers** along the bottom has a box per tool (Calc fills its own when you press =), shows your unit, and says if the answers match. **Scribble** now keeps your place when you switch tabs, and has a **Lasso** to circle working, then move it, shrink it, or keep only it
 - **Scribble scroll strip**: drag the strip on the right to move up and down the paper without leaving Pen (mouse wheel works too)
 - **Faster taps**: keypad buttons register the moment you touch them, so quick taps on a phone are never lost
 - **PC keyboard**: number keys and + − × ÷ = type into Jotter, Squares and Calc (Enter = new line, Backspace = delete, C = carry in Squares)
@@ -31,7 +32,7 @@ Bite-size maths practice for **Functional Skills Maths Level 2**. Do 3–15 minu
 - **Calc memory**: 3 memory boxes (M1, M2, M3) along the top of the display. M+ saves the answer into the next box (oldest drops off when all 3 are full), tap a box to use it, MC clears all 3
 - **Calc answer so far**: while you type, the top of the display shows the answer so far (12+5×3 shows = 27)
 - **Jotter: tap a line**: tap any line to move the cursor there and fix it. New line ↵ adds a line just below it
-- **Version** shows under the logo (v1.14.3)
+- **Version** shows under the logo (v1.15.0)
 - **Get it wrong → see the formula**: the formula card for that topic pops up
 - **Calculator mode**: a compact on-screen calculator with π, x², √, xʸ and (−) for minus numbers. Its "Put in answer" button drops the result into the box
 - Every question is random each time, with friendly numbers
