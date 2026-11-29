@@ -384,7 +384,7 @@ body.padon .app{max-width:1180px}
 .tjyn button+button{border-left:2px solid var(--line)}
 .tjyn [data-s="y"][aria-pressed="true"]{background:var(--good);color:#fff}
 .tjyn [data-s="n"][aria-pressed="true"]{background:var(--gold);color:#2A1D00}
-.tjnew{font:700 12px var(--body);padding:6px 9px;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
+.tjnew{font:700 12px var(--body);padding:6px 0;width:58px;flex:none;text-align:center;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
 .tjnew.sure{background:var(--bad);color:#fff}
 .wbox.split{gap:6px}
 .wsplit{flex:0 0 40%;min-width:0;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--tj-jot,var(--gold));border-radius:14px;overflow:hidden}
@@ -1812,7 +1812,7 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
   const nw=$('tjNew');let arm;
   nw.onclick=()=>{if(!nw.classList.contains('sure')){nw.classList.add('sure');nw.textContent='Sure?';arm=setTimeout(()=>{nw.classList.remove('sure');nw.textContent='New'},3000);return}
     clearTimeout(arm);nw.classList.remove('sure');nw.textContent='New';TJ=tjNew(TJ.closed);tjSave();
-    Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,jp:null,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
+    Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,jp:null,split:null,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
     ti.scrollTop=0;paintShot();numsDraw();paint();wtab(W.tab)};
   paintShot();numsDraw();paint()}
 let tjImg=()=>{};
@@ -2023,7 +2023,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.4',VDATE='28 Nov 2026';
+const VERSION='1.15.5',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
