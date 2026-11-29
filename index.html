@@ -248,6 +248,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wkeys button{font:700 18px var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 0;min-width:0}
 .wkeys .op{color:var(--blue)}
 .wkeys .wide{grid-column:span 2;font-size:14px}
+.wkeys .sm{font-size:13px}
+.jword{display:flex;gap:5px;margin-top:6px}.jword[hidden]{display:none}
+.jword input{flex:1;min-width:0;font:700 20px var(--hand);color:var(--ink);background:var(--paper);border:2px solid var(--tj-jot,var(--gold));border-radius:10px;padding:4px 8px;outline:none}
+.jword button{font:700 14px var(--body);border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--blue);padding:0 12px}
 .wkeys .wide3{grid-column:span 3;font-size:14px}
 .wkeys .cyk{font-size:14px}
 .wkeys .cyk.on{background:var(--gold);color:#2A1D00;border-color:var(--gold-d)}
@@ -280,7 +284,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #pad .cgrid button{font-size:28px;border-radius:14px}
 /* ---------- Think Jotter: Info panel + answers on the scrap paper page ---------- */
 body.padon .app{max-width:1180px}
-.tj{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;position:relative;--tj-jot:#E0A100;--tj-sq:#14A3A3;--tj-scr:#E0576F;--tj-calc:#9B59D6}
+.tj{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;position:relative}
+#pad{--tj-jot:#E0A100;--tj-sq:#14A3A3;--tj-scr:#E0576F;--tj-calc:#9B59D6}
 .tj.closed{grid-template-columns:44px minmax(0,1fr)}
 .tjw{min-width:0}
 .tji{background:var(--card);border:2px solid var(--blue);border-radius:14px;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;min-height:200px;box-sizing:border-box}
@@ -328,36 +333,54 @@ body.padon .app{max-width:1180px}
 .tjit.col{padding:1px 0;border-top:0}
 .tjit.col>*{display:none}
 .tjit.col>.tjcl{display:flex}
+.tjkey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 0;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:12px;color:var(--soft)}
+.tjkey[hidden]{display:none}
+.tjkey em{font:700 17px/1.2 var(--hand);font-style:normal;color:var(--ink);background:color-mix(in srgb,var(--tj-jot) 22%,transparent);border-radius:6px;padding:0 6px}
+.tjkey em small{font:700 11px var(--body);margin-left:3px;color:var(--soft)}
+.tjkey em small.bad,.tjkey em.bad{color:#fff;background:var(--bad);border-radius:4px;padding:0 3px}
+.tjkey em.bad{font:700 12px var(--body);padding:2px 6px}
+.tjkey em.w{font:700 12px var(--body);background:color-mix(in srgb,var(--blue) 22%,transparent);padding:2px 6px}
+.tjkey span{margin-left:auto;white-space:nowrap}
+.tjkey span b{color:#2A1D00;background:var(--gold);border-radius:6px;padding:1px 6px}
+.tjnums{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;padding:5px 0 2px;align-items:center}
+.tjnb{display:flex;align-items:center;border:2px solid var(--tj-jot);border-radius:9px;background:color-mix(in srgb,var(--tj-jot) 12%,var(--card));overflow:hidden}
+.tjnb input{width:58px;border:0;background:transparent;color:var(--ink);font:700 20px var(--hand);padding:1px 4px;text-align:center;outline:none}
+.tjnb select{border:0;border-left:1px solid color-mix(in srgb,var(--tj-jot) 50%,transparent);background:transparent;color:var(--ink);font:700 12px var(--body);padding:6px 1px;max-width:62px}
+.tjnb button{border:0;background:transparent;color:var(--soft);font-size:13px;padding:0 6px;cursor:pointer}
+.tjadd{font:700 12px var(--body);border:2px dashed var(--line);background:transparent;color:var(--soft);border-radius:9px;padding:6px 9px;cursor:pointer}
+#tjMix{grid-column:2}
+.tjmix{margin:5px 0 2px;background:color-mix(in srgb,var(--bad) 18%,var(--card));border:2px solid var(--bad);border-radius:9px;padding:5px 8px;font-size:13px;font-weight:700;color:var(--bad)}
+.tjuc.wd button[aria-pressed="true"],.tjuc [data-p][aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tjp{font:700 18px var(--hand);font-style:normal;border-radius:6px;padding:0 6px;background:color-mix(in srgb,var(--tj-jot) 22%,transparent);color:var(--ink)}
+.tjp.u{font:700 12px var(--body);padding:3px 6px;background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.tjp.a{font:700 12px var(--body);padding:3px 6px;background:var(--gold);color:#2A1D00}
+.tjp.bad{font:700 12px var(--body);padding:3px 6px;background:var(--bad);color:#fff}
+.tjcl span{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .tjmore{position:sticky;bottom:6px;align-self:center;margin-top:auto;width:28px;height:28px;padding:0;border-radius:50%;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 12px/1 var(--body);flex:none;opacity:.85;cursor:pointer}
 .tjmore[hidden]{display:none}
 #pad .wtabs button[data-t="1"]{--c:var(--tj-jot)}#pad .wtabs button[data-t="2"]{--c:var(--tj-sq)}#pad .wtabs button[data-t="0"]{--c:var(--tj-scr)}#pad .wtabs button[data-t="3"]{--c:var(--tj-calc)}
 #pad .wtabs [aria-selected="true"]{background:var(--c);color:#14182A}
 #pad .work[data-t="1"] .wpaper{border-color:var(--tj-jot)}#pad .work[data-t="2"] .wpaper{border-color:var(--tj-sq)}#pad .work[data-t="0"] .wpaper{border-color:var(--tj-scr)}#pad .work[data-t="3"] .wpaper{border-color:var(--tj-calc)}
-.tja{margin-top:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;display:grid;gap:6px;--tj-jot:#E0A100;--tj-sq:#14A3A3;--tj-scr:#E0576F;--tj-calc:#9B59D6}
-.tjar{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:center}
-.tjar>b{font:800 17px var(--display)}
-.tjab{display:flex;flex-direction:column;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:11px;padding:3px 8px 4px;min-width:0;cursor:text}
-.tjab:focus-within{outline:3px solid var(--c);outline-offset:1px}
-.tjab span{font-size:12px;font-weight:700}
-.tjab div{display:flex;align-items:baseline;gap:3px}
-.tjab input{flex:1;min-width:0;width:100%;font:700 24px/1.15 var(--hand);color:var(--blue);border:0;background:transparent;padding:0;outline:none}
-.tjab i{font:700 17px var(--body);font-style:normal;white-space:nowrap}
+.tja{margin-top:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 8px}
+.tjar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;align-items:center}
+.tjab{display:flex;align-items:center;gap:4px;height:40px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card));border-radius:10px;padding:0 8px;min-width:0;cursor:text}
+.tjab span{font-size:11px;font-weight:700;color:var(--soft);white-space:nowrap}
+.tjab input{flex:1;min-width:0;width:100%;font:700 21px/1 var(--hand);color:var(--blue);border:0;background:transparent;padding:0;outline:none}
+.tjab i{font:700 13px var(--body);font-style:normal;white-space:nowrap}
 .tjab i:empty{display:none}
-.tjnote{font-size:14px;font-weight:700;background:var(--sel);border-left:4px solid var(--gold);padding:5px 9px;border-radius:8px}
-.tjnote[hidden]{display:none}
-.tjmatch{font-size:14px;font-weight:700;padding:5px 9px;border-radius:8px}
-.tjmatch:empty{display:none}
-.tjmatch.ok{background:var(--good-bg);color:var(--good)}
-.tjmatch.no{background:var(--bad-bg);color:var(--bad)}
-.tjs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:2px dashed var(--line);padding-top:6px}
-.tjs>b{font:800 16px var(--display)}
-.tjyn{display:inline-flex;border:2px solid var(--line);border-radius:11px;overflow:hidden}
-.tjyn button{font:700 14px var(--body);padding:7px 14px;border:0;background:var(--paper);color:var(--soft);cursor:pointer}
+.tjab i.need{font-size:11px;color:var(--gold-d)}
+.tjab.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 24%,var(--card))}
+.tjab.bad input{color:var(--bad)}
+.tjab.ok{border-color:var(--good)}
+.tjab.ok span::after{content:" ✓";color:var(--good)}
+.tjs{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tjs>b{font-size:12px;color:var(--soft)}
+.tjyn{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.tjyn button{font:700 13px var(--body);padding:6px 9px;border:0;background:var(--paper);color:var(--soft);cursor:pointer}
 .tjyn button+button{border-left:2px solid var(--line)}
-.tjyn [data-s="y"][aria-pressed="true"]{background:var(--good-bg);color:var(--good)}
-.tjyn [data-s="n"][aria-pressed="true"]{background:var(--sel);color:var(--ink)}
-.tjsn{font-size:13px;color:var(--soft)}
-.tjnew{margin-left:auto;font:700 13px var(--body);padding:7px 12px;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
+.tjyn [data-s="y"][aria-pressed="true"]{background:var(--good);color:#fff}
+.tjyn [data-s="n"][aria-pressed="true"]{background:var(--gold);color:#2A1D00}
+.tjnew{font:700 12px var(--body);padding:6px 9px;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
 .tjnew.sure{background:var(--bad);color:#fff}
 .wsel{justify-content:flex-end;align-items:center}
 .wsel[hidden]{display:none}
@@ -366,7 +389,7 @@ body.padon .app{max-width:1180px}
 @media (max-width:640px){.tj,.tj.closed{grid-template-columns:40px minmax(0,1fr)}
   .tj:not(.closed) .tji{position:absolute;left:0;top:0;z-index:20;width:min(320px,88%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .tj:not(.closed)::before{content:"";grid-column:1}
-  .tjar{grid-template-columns:repeat(2,minmax(0,1fr))}.tjar>b{grid-column:1/-1}}
+  .tjar{grid-template-columns:repeat(2,minmax(0,1fr))}.tjs{grid-column:1/-1;justify-content:flex-end}}
 .mode.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;border-color:var(--blue)}
 .mode.wide svg{width:34px;height:34px;flex:none}
 .mode.wide div{display:flex;flex-direction:column;gap:2px}
@@ -1584,7 +1607,7 @@ const KL={'⌫':'Delete','→':'Next square','−':'Minus','×':'Times','÷':'Di
 const kb=k=>`<button type="button" class="${/[0-9.]/.test(k)?'':'op'}" data-k="${k}" aria-label="${KL[k]||k}">${k}</button>`;
 function keysHTML(t){
   if(t===2)return WKS.map(k=>k==='carry'?`<button type="button" class="op cyk${W.carry?' on':''}" data-k="carry" aria-pressed="${!!W.carry}">Carry</button>`:kb(k)).join('')+'<button type="button" class="op wide3" data-k="↵">New row ↵</button><button type="button" class="op wide3" data-k="clear">Clear</button>';
-  return WK.map(kb).join('')+'<button type="button" class="op wide" data-k="↵">New line ↵</button><button type="button" class="op wide" data-k="space">Space</button><button type="button" class="op wide" data-k="clear">Clear</button>';
+  return WK.map(kb).join('')+'<button type="button" class="op wide" data-k="↵">New line ↵</button><button type="button" class="op wide" data-k="abc" aria-label="Type words">Aa Words</button><button type="button" class="op sm" data-k="space">Space</button><button type="button" class="op sm" data-k="clear">Clear</button>';
 }
 const wcv=document.createElement('canvas'),wcx=wcv.getContext('2d');
 const wmore=document.createElement('button');wmore.type='button';wmore.className='wchip wmore';wmore.textContent='＋ More paper';
@@ -1623,7 +1646,7 @@ let PADW=null;
 const PADK=['strokes','extra','jl','jc','jp','cells','lines','signs','sel','tab','sy'];
 function padSave(){if(W.tab===0&&$('wpaper'))W.sy=$('wpaper').scrollTop;W.lsel=null;PADW={};PADK.forEach(k=>PADW[k]=W[k])}
 function openPad(){
-  show('pad');$('pad').innerHTML=`<div class="tj" id="tj">${tjHTML()}<div class="tjw">${workHTML(true,true)}</div></div>${tjAnsHTML()}`;
+  show('pad');$('pad').innerHTML=`<div class="tj" id="tj">${tjHTML()}<div class="tjw"><div class="tjkey" id="tjKey" hidden></div>${workHTML(true,true)}</div></div>${tjAnsHTML()}`;
   wireWork(true);
   if(PADW)PADK.forEach(k=>W[k]=PADW[k]);
   $('padHome').onclick=goHome;
@@ -1633,61 +1656,117 @@ function openPad(){
 /* ---------- Think Jotter: Info questions + answers around the scrap paper ----------
    Info (left) holds short questions with a line each for your own notes; ticked ones
    fold down to just the note. Answers (bottom) has one box per tool and checks they match. */
-const TJK='mbThink1';
-const TJI=[[0,'nums','Numbers + units','',0],[0,'keys','Key words?','each · both · and · of',1],[0,'unit','Answer in?','pick one, every time',1],
-  [1,'many','How many?','2 days = × 2',1],[1,'mixed','Units or time mixed?','',1],[1,'sum','The sum','',0],
-  [2,'size','Size make sense?','',1],[2,'rev','Reverse it','',0]];
+const TJK='mbThink2';
+/* [stage, key, question, hint, trap?, kind, list]  kinds: nums · note · chips (words + note) · unit · pick · tick */
+const TJW=['each','both','per','of','total','left','more than','less than','not','round to'];
+const TJI=[[0,'nums','Numbers','one box each, with its unit',0,'nums'],
+  [0,'many','How many?','2 days · 2 rooms · 2 sums to do?',1,'note'],
+  [0,'trip','Trip-ups?','tap trick words, note any traps',1,'chips',TJW],
+  [0,'unit','Answer in?','pick one, every time',1,'unit'],
+  [1,'type','What type?','',0,'pick',['Area','Volume','Perimeter','Speed','%','Money','Time','Convert','Other']],
+  [1,'sum',"What's the sum?",'e.g. 5.4 × 7',0,'note'],
+  [2,'inu','In the unit you picked?','',1,'tick'],
+  [2,'size','Size make sense?','picture it: too big? too small?',1,'note'],
+  [2,'rev','Reverse it','work back to the start',0,'note']];
 const TJG=['Asking','Solve','Check'];
-const TJU=['£','p','mm','cm','m','km','m²','cm³','m³','g','kg','ml','litres','miles','mph','hours','mins','%','Just a number'];
-const TJA=[['jot','📝 Jotter','var(--tj-jot)'],['sq','▦ Squares','var(--tj-sq)'],['scr','✏️ Scribble','var(--tj-scr)'],['calc','🧮 Calc','var(--tj-calc)']];
-const tjNew=c=>({n:{},t:[],fo:[],go:[0,0,0],a:{},sense:'',img:'',closed:c});
+const TJU=['£','p','mm','cm','m','km','mm²','cm²','m²','km²','mm³','cm³','m³','g','kg','ml','litres','miles','mph','hours','mins','%','Just a number'];
+const TJNU=['','mm','cm','m','km','miles','mm²','cm²','m²','mm³','cm³','m³','g','kg','ml','litres','secs','mins','hours','days','£','p','%','mph'];
+const TJMG=[['mm','cm','m','km','miles'],['mm²','cm²','m²'],['mm³','cm³','m³','ml','litres'],['g','kg'],['secs','mins','hours','days'],['£','p']];
+const TJA=[['jot','Jotter','var(--tj-jot)'],['sq','Squares','var(--tj-sq)'],['scr','Scribble','var(--tj-scr)'],['calc','Calc','var(--tj-calc)']];
+const tjNew=c=>({n:{nums:[['','']]},t:[],fo:[],go:[0,0,0],a:{},sense:'',img:'',closed:c});
 let TJ=null;try{TJ=JSON.parse(localStorage.getItem(TJK))}catch(e){}
 if(!TJ||typeof TJ!=='object')TJ=tjNew(innerWidth<640?1:0);
 const tjSave=()=>{try{localStorage.setItem(TJK,JSON.stringify(TJ))}catch(e){}};
 let tjHook=null;
+const tjNums=()=>(Array.isArray(TJ.n.nums)?TJ.n.nums:[]).filter(n=>String(n[0]).trim());
+/* units that clash: two from the same family, e.g. cm and mm */
+const tjMixed=()=>{const us=new Set(tjNums().map(n=>n[1]).filter(Boolean));return TJMG.map(g=>g.filter(u=>us.has(u))).filter(g=>g.length>1)};
+const tjMixHTML=mx=>mx.length?`<div class="tjmix">⚠ Mixed units: <b>${mx.map(g=>g.join(' + ')).join(', ')}</b>. Change to one unit first.</div>`:'';
+function tjInput(it){const [,k,q,,,kind,list]=it;
+  if(kind==='nums')return `<div class="tjnums" id="tjNums"></div><div id="tjMix"></div>`;
+  if(kind==='unit')return `<div class="tjuc">${TJU.map(u=>`<button type="button" data-u="${u}"${u.length>6?' class="w"':''}>${u}</button>`).join('')}</div>`;
+  if(kind==='pick')return `<div class="tjuc">${list.map(u=>`<button type="button" data-p="${u}">${u}</button>`).join('')}</div>`;
+  if(kind==='tick')return '';
+  const chips=kind==='chips'?`<div class="tjuc wd">${list.map(u=>`<button type="button" data-w="${u}">${u}</button>`).join('')}</div>`:'';
+  return chips+`<textarea class="tjn" rows="1" data-k="${k}" aria-label="${q}"></textarea>`}
 function tjHTML(){
   return `<aside class="tji" id="tji"><div class="tjh"><span><b>Info</b> <small id="tjProg"></small></span><span><button type="button" id="tjAll">Open all</button> <button type="button" id="tjHide" aria-label="Hide Info">⇤ Hide</button></span></div>
 <button type="button" class="tjrail" id="tjRail" aria-label="Open Info"><span>▸</span><b>Info</b><small id="tjProg2"></small></button>
 <div class="tjshot" id="tjShot"></div><input type="file" id="tjFile" accept="image/*" hidden>
-${TJG.map((g,gi)=>`<div class="tjg"><h3><i>${gi+1}</i>${g}<button type="button" class="tjq" data-g="${gi}">Questions ▾</button></h3>${TJI.map((it,i)=>it[0]!==gi?'':`<div class="tjit${it[4]?' trap':''}" data-i="${i}"><button type="button" class="tjtk" aria-label="Tick ${it[2]}">✓</button><div class="tjqt">${it[2]}${it[3]?`<small>${it[3]}</small>`:''}</div>${it[1]==='unit'?`<div class="tjuc">${TJU.map(u=>`<button type="button" data-u="${u}"${u.length>6?' class="w"':''}>${u}</button>`).join('')}</div>`:`<textarea class="tjn" rows="1" data-k="${it[1]}" aria-label="${it[2]}"></textarea>`}<button type="button" class="tjcl" aria-label="Open ${it[2]}"><b></b><span></span></button></div>`).join('')}</div>`).join('')}
+${TJG.map((g,gi)=>`<div class="tjg"><h3><i>${gi+1}</i>${g}<button type="button" class="tjq" data-g="${gi}">Questions ▾</button></h3>${TJI.map((it,i)=>it[0]!==gi?'':`<div class="tjit${it[4]?' trap':''}" data-i="${i}"><button type="button" class="tjtk" aria-label="Tick ${it[2]}">✓</button><div class="tjqt">${it[2]}${it[3]?`<small>${it[3]}</small>`:''}</div>${tjInput(it)}<button type="button" class="tjcl" aria-label="Open ${it[2]}"><b></b><span></span></button></div>`).join('')}</div>`).join('')}
 <button type="button" class="tjmore" id="tjMore" aria-label="Scroll Info" hidden>▾</button></aside>`}
+/* what a ticked question folds down to */
+function tjFold(it){const [,k,q,,,kind]=it,n=TJ.n,pill=(t,c)=>`<em class="tjp${c?' '+c:''}">${esc(t)}</em>`;
+  if(kind==='nums'){const ns=tjNums();if(!ns.length)return '';const bad=new Set(tjMixed().flat());
+    return ns.map(x=>pill(x[0])+(x[1]?pill(x[1],bad.has(x[1])?'bad':'u'):'')).join(' ')+(bad.size?pill('⚠ mixed','bad'):'')}
+  if(kind==='unit'||kind==='pick')return n[k]?pill(n[k],kind==='unit'?'a':'u'):'';
+  if(kind==='tick')return '';
+  const ws=kind==='chips'?(n[k+'W']||[]).map(w=>pill(w,'u')).join(''):'',v=(n[k]||'').trim();
+  return ws+(v?`<span>${esc(v)}</span>`:'')}
+/* key details line over the paper: numbers, answer unit, trip words */
+function tjKey(){const el=$('tjKey');if(!el)return;const ns=tjNums(),mx=tjMixed(),bad=new Set(mx.flat()),u=TJ.n.unit,ws=TJ.n.tripW||[],m=(TJ.n.many||'').trim();
+  el.hidden=!ns.length&&!u&&!ws.length&&!m;
+  el.innerHTML=(ns.length?ns.map(x=>`<em>${esc(x[0])}${x[1]?`<small class="${bad.has(x[1])?'bad':''}">${esc(x[1])}</small>`:''}</em>`).join(''):'')+
+    (mx.length?'<em class="bad">⚠ mixed</em>':'')+(m?`<em class="w">× ${esc(m)}</em>`:'')+ws.map(w=>`<em class="w">${esc(w)}</em>`).join('')+
+    (u?`<span>Answer in <b>${esc(u)}</b></span>`:'')}
 function tjAnsHTML(){
-  return `<div class="tja" id="tja"><div class="tjar"><b>Answers</b>${TJA.map(([k,l,c])=>`<label class="tjab" style="--c:${c}"><span>${l}</span><div><i class="pre"></i><input data-a="${k}" placeholder="?" autocomplete="off" aria-label="${l} answer"><i class="suf"></i></div></label>`).join('')}</div>
-<div class="tjnote" id="tjNoUnit">Pick the unit in Info ① <b>Answer in?</b> first.</div><div class="tjmatch" id="tjMatch"></div>
-<div class="tjs"><b>Does it make sense?</b><div class="tjyn"><button type="button" data-s="y">Yes</button><button type="button" data-s="n">Not sure</button></div><span class="tjsn" id="tjSn"></span><button type="button" class="tjnew" id="tjNew">New question</button></div></div>`}
+  return `<div class="tja" id="tja"><div class="tjar">${TJA.map(([k,l,c])=>`<label class="tjab" style="--c:${c}" data-b="${k}"><span>${l}</span><i class="pre"></i><input data-a="${k}" placeholder="?" autocomplete="off" aria-label="${l} answer"><i class="suf"></i></label>`).join('')}
+<div class="tjs"><b>Makes sense?</b><div class="tjyn"><button type="button" data-s="y">Yes</button><button type="button" data-s="n" aria-label="Not sure">?</button></div><button type="button" class="tjnew" id="tjNew" aria-label="New question">New</button></div></div></div>`}
 const tjNum=v=>{const m=String(v||'').replace(/,/g,'').match(/-?\d*\.?\d+/);return m?Math.round(parseFloat(m[0])*100)/100:null};
 function tjAns(){if(!$('tja'))return;const u=(TJ.n.unit||'').trim(),unit=u==='Just a number'?'':u;
-  $('tja').querySelectorAll('[data-a]').forEach(i=>{if(document.activeElement!==i)i.value=TJ.a[i.dataset.a]||'';const v=i.value,w=i.parentElement;
-    w.querySelector('.pre').textContent=unit==='£'&&!v.includes('£')?'£':'';w.querySelector('.suf').textContent=unit&&unit!=='£'&&!v.includes(unit)?unit:''});
-  $('tjNoUnit').hidden=!!u;
-  const nums=TJA.map(([k])=>tjNum(TJ.a[k])).filter(v=>v!=null),m=$('tjMatch');m.className='tjmatch';m.textContent='';
-  if(nums.length>=2){const ok=nums.every(v=>v===nums[0]);m.classList.add(ok?'ok':'no');m.textContent=ok?`✓ ${nums.length} answers match`:"✗ Answers don't match. Check again."}
-  $('tja').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',TJ.sense===b.dataset.s));
-  $('tjSn').textContent=TJ.sense==='n'?"Picture it. Is it about as big as you'd expect?":TJ.sense==='y'?'Nice. Say it as a sentence.':''}
+  const vals={};TJA.forEach(([k])=>vals[k]=tjNum(TJ.a[k]));
+  const got=TJA.map(([k])=>vals[k]).filter(v=>v!=null),cnt={};got.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  const top=Math.max(0,...Object.values(cnt)),best=Object.keys(cnt).filter(v=>cnt[v]===top),ok=got.length>=2&&best.length===1&&top===got.length;
+  $('tja').querySelectorAll('.tjab').forEach(l=>{const k=l.dataset.b,i=l.querySelector('input'),v=vals[k];
+    if(document.activeElement!==i)i.value=TJ.a[k]||'';
+    /* the odd one out goes red; all the same goes green */
+    const odd=got.length>=2&&v!=null&&!(best.length===1&&String(v)===best[0]);
+    l.classList.toggle('bad',odd);l.classList.toggle('ok',ok&&v!=null);
+    l.querySelector('.pre').textContent=unit==='£'&&!i.value.includes('£')?'£':'';
+    l.querySelector('.suf').textContent=!u?'unit?':unit&&unit!=='£'&&!i.value.includes(unit)?unit:'';
+    l.querySelector('.suf').classList.toggle('need',!u)});
+  $('tja').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',TJ.sense===b.dataset.s))}
 function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tjit')];
+  const wb=$('work').querySelector('.wbox');if(wb)wb.before($('tjKey'));
   ['n','t','fo','go','a'].forEach(k=>{if(!TJ[k])TJ[k]=k==='n'||k==='a'?{}:k==='go'?[0,0,0]:[]});
+  if(!Array.isArray(TJ.n.nums)||!TJ.n.nums.length)TJ.n.nums=[['','']];
   const col=i=>!!TJ.t[i]&&!TJ.fo[i]&&!TJ.go[TJI[i][0]];
   const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px'};
   const more=()=>{const b=$('tjMore');if(!b)return;const over=ti.scrollHeight>ti.clientHeight+4,hide=!over||!!TJ.closed;if(b.hidden!==hide)b.hidden=hide;
     const end=ti.scrollTop+ti.clientHeight>=ti.scrollHeight-4,t=end?'▴':'▾';if(b.textContent!==t)b.textContent=t};
+  const mix=()=>{$('tjMix').innerHTML=tjMixHTML(tjMixed());tjKey()};
+  const numsDraw=()=>{$('tjNums').innerHTML=TJ.n.nums.map((x,j)=>`<span class="tjnb"><input data-j="${j}" value="${esc(x[0])}" inputmode="decimal" placeholder="0" aria-label="Number ${j+1}"><select data-j="${j}" aria-label="Unit for number ${j+1}">${TJNU.map(u=>`<option value="${u}"${u===x[1]?' selected':''}>${u||'unit'}</option>`).join('')}</select>${TJ.n.nums.length>1?`<button type="button" data-x="${j}" aria-label="Remove number ${j+1}">✕</button>`:''}</span>`).join('')+'<button type="button" class="tjadd" id="tjAddN">+ number</button>';mix()};
   function paint(){tj.classList.toggle('closed',!!TJ.closed);
-    its.forEach((el,i)=>{const k=TJI[i][1],v=(TJ.n[k]||'').trim();el.classList.toggle('on',!!TJ.t[i]);el.classList.toggle('col',col(i));
-      const c=el.querySelector('.tjcl');c.classList.toggle('empty',!v);c.querySelector('b').textContent=TJ.t[i]?'✓':'○';c.querySelector('span').textContent=v||TJI[i][2];
+    its.forEach((el,i)=>{const it=TJI[i],k=it[1],kind=it[5],f=tjFold(it);el.classList.toggle('on',!!TJ.t[i]);el.classList.toggle('col',col(i));
+      const c=el.querySelector('.tjcl'),has=!!f||(kind==='tick'&&TJ.t[i]);c.classList.toggle('empty',!has);c.querySelector('b').textContent=TJ.t[i]?'✓':'○';
+      c.querySelector('span').innerHTML=f||esc(it[2]);
       const n=el.querySelector('.tjn');if(n&&document.activeElement!==n)n.value=TJ.n[k]||'';
-      el.querySelectorAll('.tjuc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===v))});
+      el.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===TJ.n.unit));
+      el.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===TJ.n[k]));
+      el.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',(TJ.n[k+'W']||[]).includes(b.dataset.w)))});
     tj.querySelectorAll('.tjq').forEach(b=>{const o=!!TJ.go[+b.dataset.g];b.setAttribute('aria-pressed',o);b.textContent=o?'Questions ▴':'Questions ▾'});
     $('tjAll').textContent=its.some((e,i)=>col(i))?'Open all':'Collapse all';
     const d=its.filter((e,i)=>TJ.t[i]).length;$('tjProg').textContent=`· ${d} of ${its.length}`;$('tjProg2').textContent=`${d}/${its.length}`;
-    tjAns();requestAnimationFrame(()=>{its.forEach(e=>{const n=e.querySelector('.tjn');if(n&&n.offsetParent)grow(n)});fitWork();more()})}
+    mix();tjAns();requestAnimationFrame(()=>{its.forEach(e=>{const n=e.querySelector('.tjn');if(n&&n.offsetParent)grow(n)});fitWork();more()})}
   const tick=(i,on)=>{TJ.t[i]=on?1:0;TJ.fo[i]=0;tjSave();paint()};
   its.forEach((el,i)=>{const k=TJI[i][1];
     el.querySelector('.tjtk').onclick=()=>tick(i,!TJ.t[i]);
-    el.querySelector('.tjcl').onclick=()=>{TJ.fo[i]=1;tjSave();paint();const n=el.querySelector('.tjn');if(n)setTimeout(()=>n.focus(),0)};
+    el.querySelector('.tjcl').onclick=()=>{TJ.fo[i]=1;tjSave();paint();const n=el.querySelector('.tjn,.tjnb input');if(n)setTimeout(()=>n.focus(),0)};
     const n=el.querySelector('.tjn');
-    if(n){n.oninput=()=>{TJ.n[k]=n.value;grow(n);tjSave()};
+    if(n){n.oninput=()=>{TJ.n[k]=n.value;grow(n);tjSave();tjKey()};
       n.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();n.blur()}};
       n.onchange=()=>{if(n.value.trim()&&!TJ.t[i])tick(i,1)}}
-    el.querySelectorAll('.tjuc button').forEach(b=>b.onclick=()=>{TJ.n.unit=b.dataset.u;tick(i,1)})});
+    el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{TJ.n.unit=b.dataset.u;tick(i,1)});
+    el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{TJ.n[k]=TJ.n[k]===b.dataset.p?'':b.dataset.p;tjSave();paint()});
+    el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=TJ.n[k+'W']=TJ.n[k+'W']||[],j=w.indexOf(b.dataset.w);j<0?w.push(b.dataset.w):w.splice(j,1);tjSave();paint()})});
+  /* numbers: one box each with its unit */
+  const nb=$('tjNums');
+  nb.oninput=e=>{const j=e.target.dataset.j;if(j==null||e.target.tagName!=='INPUT')return;TJ.n.nums[j][0]=e.target.value;tjSave();mix()};
+  nb.onchange=e=>{const j=e.target.dataset.j;if(j==null)return;if(e.target.tagName==='SELECT')TJ.n.nums[j][1]=e.target.value;tjSave();paint()};
+  nb.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const j=+e.target.dataset.j;
+    if(j===TJ.n.nums.length-1&&e.target.value.trim()){TJ.n.nums.push(['','']);numsDraw()}const nx=nb.querySelector(`input[data-j="${j+1}"]`);if(nx)nx.focus();else e.target.blur()}};
+  nb.onclick=e=>{const x=e.target.closest('[data-x]');if(x){TJ.n.nums.splice(+x.dataset.x,1);tjSave();numsDraw();paint();return}
+    if(e.target.id==='tjAddN'){TJ.n.nums.push(['','']);tjSave();numsDraw();const l=nb.querySelectorAll('input');l[l.length-1].focus()}};
   tj.querySelectorAll('.tjq').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;TJ.go[g]=TJ.go[g]?0:1;if(!TJ.go[g])TJI.forEach((it,i)=>{if(it[0]===g)TJ.fo[i]=0});tjSave();paint()});
   $('tjAll').onclick=()=>{const any=its.some((e,i)=>col(i));TJ.go=any?[1,1,1]:[0,0,0];TJ.fo=[];tjSave();paint()};
   $('tjHide').onclick=()=>{TJ.closed=1;tjSave();paint()};
@@ -1710,18 +1789,18 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
   $('tja').querySelectorAll('[data-a]').forEach(i=>i.oninput=()=>{TJ.a[i.dataset.a]=i.value;tjSave();tjAns()});
   $('tja').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{TJ.sense=TJ.sense===b.dataset.s?'':b.dataset.s;tjSave();tjAns()});
   tjHook=v=>{TJ.a.calc=String(v);tjSave();tjAns()};
-  const nb=$('tjNew');let arm;
-  nb.onclick=()=>{if(!nb.classList.contains('sure')){nb.classList.add('sure');nb.textContent='Tap again to clear';arm=setTimeout(()=>{nb.classList.remove('sure');nb.textContent='New question'},3000);return}
-    clearTimeout(arm);nb.classList.remove('sure');nb.textContent='New question';TJ=tjNew(TJ.closed);tjSave();
+  const nw=$('tjNew');let arm;
+  nw.onclick=()=>{if(!nw.classList.contains('sure')){nw.classList.add('sure');nw.textContent='Sure?';arm=setTimeout(()=>{nw.classList.remove('sure');nw.textContent='New'},3000);return}
+    clearTimeout(arm);nw.classList.remove('sure');nw.textContent='New';TJ=tjNew(TJ.closed);tjSave();
     Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,jp:null,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
-    ti.scrollTop=0;paintShot();paint();wtab(W.tab)};
-  paintShot();paint()}
+    ti.scrollTop=0;paintShot();numsDraw();paint();wtab(W.tab)};
+  paintShot();numsDraw();paint()}
 let tjImg=()=>{};
 document.addEventListener('paste',e=>{if($('pad').hidden||!$('tjShot'))return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();tjImg(it.getAsFile())}});
 function restoreCalc(){const ci=document.querySelector('.cpad-in');if(ci&&ci.parentElement!==$('cpad'))$('cpad').appendChild(ci)}
 function wtab(t){if(W.tab===0&&$('wpaper')&&$('wpaper').querySelector('canvas'))W.sy=$('wpaper').scrollTop;W.lsel=null;W.lasso=null;W.drag=null;W.tab=t;const p=$('wpaper');$('work').dataset.t=t;
   $('wtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t));
-  wselShow(true);$('wscroll').hidden=t!==0;$('wkeys').hidden=!(t===1||t===2);if(t===1||t===2)$('wkeys').innerHTML=keysHTML(t);if($('qpanel'))$('qpanel').classList.toggle('tap',t===1);
+  wselShow(true);$('wscroll').hidden=t!==0;$('wkeys').hidden=!(t===1||t===2);if(t===1||t===2)$('wkeys').innerHTML=keysHTML(t);if(t!==1&&$('jword'))$('jword').hidden=true;if($('qpanel'))$('qpanel').classList.toggle('tap',t===1);
   p.classList.toggle('locked',t===0&&W.mode!=='move');restoreCalc();p.innerHTML='';p.scrollTop=0;
   if(t===0){p.append(wcv,wmore)}else if(t===1){p.innerHTML='<div class="wlines" id="wlines"></div>';drawJ()}
   else if(t===2){p.innerHTML='<p class="sqhint">Type a number, then <b>+ − × ÷</b> starts the next row. <b>=</b> draws the answer line.</p><div class="wgrid" id="wgrid"></div>';drawSq()}else{p.appendChild(document.querySelector('.cpad-in'));cshow()}
@@ -1729,7 +1808,7 @@ function wtab(t){if(W.tab===0&&$('wpaper')&&$('wpaper').querySelector('canvas'))
 function wmode(m){W.mode=m;$('wtools').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));wcv.classList.toggle('move',m==='move');$('wpaper').classList.toggle('locked',m!=='move')}
 function wselShow(noFit){const on=!!W.lsel&&W.tab===0;$('wsel').hidden=!on;$('wtools').hidden=W.tab!==0||on;if(!noFit)fitWork()}
 function fitWork(){const p=$('wpaper');if(!p)return;
-  if(!$('pad').hidden){let below=8;['wtools','wsel','wkeys'].forEach(id=>{const e=$(id);if(e&&!e.hidden)below+=e.offsetHeight+6});
+  if(!$('pad').hidden){let below=8;['wtools','wsel','wkeys','jword'].forEach(id=>{const e=$(id);if(e&&!e.hidden)below+=e.offsetHeight+6});
     const ta=$('tja'),ti=$('tji');if(ta)below+=ta.offsetHeight+8;
     if(ti)ti.style.height=Math.max(200,Math.floor(window.innerHeight-ti.getBoundingClientRect().top-(ta?ta.offsetHeight+16:8)))+'px';
     p.style.height=Math.max(W.tab===3?300:160,Math.floor(window.innerHeight-p.getBoundingClientRect().top-below))+'px';if(W.tab===0)sizeCv();return}
@@ -1798,9 +1877,24 @@ function jot(k){const jl=W.jl,L=W.jc=Math.min(W.jc||0,jl.length-1),ln=jl[L],P=W.
   if(k==='↵'){jl[L]=a.replace(/\s+$/,'');jl.splice(L+1,0,b.replace(/^\s+/,''));W.jc=L+1;W.jp=0}
   else if(k==='⌫'){if(a.length)at(a.replace(/\s*.\s*$/,''),b);else if(L>0){const p=jl[L-1].length;jl[L-1]+=(p&&b?' ':'')+b;jl.splice(L,1);W.jc=L-1;W.jp=p}}
   else if(k==='clear'){W.jl=[''];W.jc=0;W.jp=null}else if(k==='space')at(a+' ',b);
-  else at(a+(/[0-9.]/.test(k)||k.startsWith(' ')?k:' '+k+' '),b);
+  else if(k==='abc'){jword(true);return}
+  else if(k.startsWith('w:'))at(a+' '+k.slice(2)+' ',b);
+  else at(a+(/^[+−×÷=→]$/.test(k)?' '+k+' ':k),b);
   if(W.jp!=null&&W.jp>=W.jl[W.jc].length)W.jp=null;
   drawJ();jcurView()}
+/* Aa Words: a text box under the keys, so the phone keyboard can type words like cm or area */
+function jword(open){let r=$('jword');
+  if(!r){r=document.createElement('div');r.className='jword';r.id='jword';r.innerHTML='<input id="jwordIn" placeholder="type words, e.g. cm, area, both" autocomplete="off" enterkeyhint="done" aria-label="Words for the Jotter"><button type="button" id="jwAdd">Add</button><button type="button" id="jwX" aria-label="Close words">✕</button>';
+    $('wkeys').after(r);const i=$('jwordIn'),add=()=>{const v=i.value.trim();if(v)jot('w:'+v);i.value='';i.focus()};
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}else if(e.key==='Escape')jword(false)};$('jwAdd').onclick=add;$('jwX').onclick=()=>jword(false)}
+  r.hidden=!open;fitWork();if(open)$('jwordIn').focus()}
+/* PC arrows move the cursor */
+function jmove(k){const jl=W.jl,L=W.jc,ln=jl[L],P=W.jp==null?ln.length:W.jp;
+  if(k==='ArrowLeft'){if(P>0)W.jp=P-1;else if(L>0){W.jc=L-1;W.jp=null}}
+  else if(k==='ArrowRight'){if(P<ln.length)W.jp=P+1;else if(L<jl.length-1){W.jc=L+1;W.jp=0}}
+  else if(k==='ArrowUp'||k==='ArrowDown'){const n=L+(k==='ArrowUp'?-1:1);if(n<0||n>=jl.length)return;W.jc=n;W.jp=Math.min(P,jl[n].length)}
+  else if(k==='Home')W.jp=0;else if(k==='End')W.jp=null;
+  if(W.jp!=null&&W.jp>=jl[W.jc].length)W.jp=null;drawJ();jcurView()}
 /* keep the selected line in view; the last line scrolls right to the bottom */
 function jcurView(){const p=$('wpaper'),c=$('wlines')&&$('wlines').querySelector('.jl.cur');if(!p||!c)return;
   if(W.jc>=W.jl.length-1){p.scrollTop=1e5;return}
@@ -1895,7 +1989,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.1',VDATE='28 Nov 2026';
+const VERSION='1.15.2',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
@@ -1985,7 +2079,13 @@ document.addEventListener('keydown',e=>{
   /* PC keyboard: number keys type into Jotter and Squares too */
   if(workOn&&(W.tab===1||W.tab===2)&&!inInput&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     const m={'*':'×','x':'×','X':'×','/':'÷','-':'−','+':'+','=':'=','Enter':'↵','Backspace':'⌫','Delete':'⌫','.':'.'};
-    if(W.tab===1){m[' ']='space';m.ArrowRight='→'}else{m.c='carry';m.C='carry'}
+    if(W.tab===1){m[' ']='space';m['>']='→';
+      if(/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)){e.preventDefault();jmove(e.key);return}
+      /* words: letters go in as typed; x after a number still means times */
+      const ln=W.jl[W.jc]||'',bf=ln.slice(0,W.jp==null?ln.length:W.jp);
+      if(/^[xX]$/.test(e.key)&&!/\d\s*$/.test(bf)){delete m.x;delete m.X}
+      if(!m[e.key]&&/^[a-zA-Z£$%²³'?!,:;()]$/.test(e.key)){e.preventDefault();jot(e.key);return}}
+    else{m.c='carry';m.C='carry'}
     if(!$('play').hidden)delete m.Enter;  /* in a round Enter still means Check / Next */
     const k=m[e.key]||(/^[0-9]$/.test(e.key)?e.key:null);
     if(k){e.preventDefault();(W.tab===1?jot:sqKey)(k);return}}
