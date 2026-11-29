@@ -399,7 +399,8 @@ body.padon .app{max-width:1180px}
 .wsb div{display:flex;gap:5px}
 .wsb input{flex:1;min-width:0;width:0;font:700 20px var(--hand);text-align:center;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:9px;padding:2px 4px}
 .wsb button{font:700 13px var(--body);border:0;border-radius:9px;background:var(--tj-jot,var(--gold));color:#2A1D00;padding:0 10px;white-space:nowrap;cursor:pointer}
-.wwo{font:700 12px var(--body);border:2px solid var(--tj-sq,var(--blue));color:var(--tj-sq,var(--blue));background:var(--card);border-radius:8px;padding:2px 8px;white-space:nowrap;cursor:pointer;flex:none}
+.wlines{position:relative}
+.wwo{position:sticky;top:6px;float:right;z-index:2;margin:6px 0 0 8px;padding:5px 10px!important;font:700 12px var(--body);border:2px solid var(--tj-sq,var(--blue));color:var(--tj-sq,var(--blue));background:var(--card);border-radius:8px;padding:2px 8px;white-space:nowrap;cursor:pointer;flex:none}
 @media (max-width:640px){.wbox.split{flex-wrap:wrap}.wsplit{flex:0 0 100%;max-height:170px}.wsl{max-height:64px}}
 .wsel{justify-content:flex-end;align-items:center}
 .wsel[hidden]{display:none}
@@ -1937,7 +1938,8 @@ const lastNum=s=>{const m=s.match(/-?\d+(\.\d+)?(?!.*\d)/);return m?m[0]:null};
 function drawJ(){const el=$('wlines');if(!el)return;const jl=W.jl;
   const row=(l,i)=>{if(i!==W.jc)return esc(l)||'&nbsp;';const p=W.jp==null?l.length:W.jp;
     return [...l].map((c,j)=>(j===p?'<i class="jcar"></i>':'')+`<b data-p="${j}">${esc(c)}</b>`).join('')+(p>=l.length?'<i class="jcar"></i>':'')};
-  el.innerHTML=(jl.length===1&&!jl[0]?'<div class="jl hint"><span>Tap the numbers above, or use the keys</span></div>':'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${row(l,i)}</span>${n&&$('pad').hidden?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}${i===W.jc&&l.trim()&&!$('pad').hidden?'<button type="button" class="wwo">⇥ Work it out</button>':''}</div>`}).join('');
+  const pad=!$('pad').hidden;
+  el.innerHTML=(pad?'<button type="button" class="wwo" aria-label="Split: work it out on the side">⇥ Split</button>':'')+(jl.length===1&&!jl[0]?`<div class="jl hint"><span>${pad?'Type, or use the keys':'Tap the numbers above, or use the keys'}</span></div>`:'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${row(l,i)}</span>${n&&$('pad').hidden?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}</div>`}).join('');
   el.onclick=e=>{const b=e.target.closest('.wuse');if(b){putAns(b.dataset.n);return}
     if(e.target.closest('.wwo')){W.split=W.jc;wtab(2);return}
     const l=e.target.closest('.jl[data-i]');
@@ -2023,7 +2025,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.5',VDATE='28 Nov 2026';
+const VERSION='1.15.6',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
