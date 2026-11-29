@@ -346,6 +346,10 @@ body.padon .app{max-width:1180px}
 .tjnb{display:flex;align-items:center;border:2px solid var(--tj-jot);border-radius:9px;background:color-mix(in srgb,var(--tj-jot) 12%,var(--card));overflow:hidden}
 .tjnb input{width:58px;border:0;background:transparent;color:var(--ink);font:700 20px var(--hand);padding:1px 4px;text-align:center;outline:none}
 .tjnb select{border:0;border-left:1px solid color-mix(in srgb,var(--tj-jot) 50%,transparent);background:transparent;color:var(--ink);font:700 12px var(--body);padding:6px 1px;max-width:62px}
+.tjnb select.lb{border-left:0;border-right:1px solid color-mix(in srgb,var(--tj-jot) 50%,transparent);max-width:74px;color:var(--soft)}
+.tjgrp{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;margin-right:6px}
+.tjlb{font:700 11px var(--body);color:var(--soft);margin-left:4px}
+.tjkey em small.lb{margin:0 4px 0 0}
 .tjnb button{border:0;background:transparent;color:var(--soft);font-size:13px;padding:0 6px;cursor:pointer}
 .tjadd{font:700 12px var(--body);border:2px dashed var(--line);background:transparent;color:var(--soft);border-radius:9px;padding:6px 9px;cursor:pointer}
 #tjMix{grid-column:2}
@@ -1671,6 +1675,7 @@ const TJI=[[0,'nums','Numbers','one box each, with its unit',0,'nums'],
 const TJG=['Asking','Solve','Check'];
 const TJU=['£','p','mm','cm','m','km','mm²','cm²','m²','km²','mm³','cm³','m³','g','kg','ml','litres','miles','mph','hours','mins','%','Just a number'];
 const TJNU=['','mm','cm','m','km','miles','mm²','cm²','m²','mm³','cm³','m³','g','kg','ml','litres','secs','mins','hours','days','£','p','%','mph'];
+const TJNL=['','top','bottom','base','height','width','length','depth','side','radius','diameter','a','b','c','total','price','time','speed','distance','each'];
 const TJMG=[['mm','cm','m','km','miles'],['mm²','cm²','m²'],['mm³','cm³','m³','ml','litres'],['g','kg'],['secs','mins','hours','days'],['£','p']];
 const TJA=[['jot','Jotter','var(--tj-jot)'],['sq','Squares','var(--tj-sq)'],['scr','Scribble','var(--tj-scr)'],['calc','Calc','var(--tj-calc)']];
 const tjNew=c=>({n:{nums:[['','']]},t:[],fo:[],go:[0,0,0],a:{},sense:'',img:'',closed:c});
@@ -1698,7 +1703,7 @@ ${TJG.map((g,gi)=>`<div class="tjg"><h3><i>${gi+1}</i>${g}<button type="button" 
 /* what a ticked question folds down to */
 function tjFold(it){const [,k,q,,,kind]=it,n=TJ.n,pill=(t,c)=>`<em class="tjp${c?' '+c:''}">${esc(t)}</em>`;
   if(kind==='nums'){const ns=tjNums();if(!ns.length)return '';const bad=new Set(tjMixed().flat());
-    return ns.map(x=>pill(x[0])+(x[1]?pill(x[1],bad.has(x[1])?'bad':'u'):'')).join(' ')+(bad.size?pill('⚠ mixed','bad'):'')}
+    return ns.map(x=>`<span class="tjgrp">${x[2]?`<small class="tjlb">${esc(x[2])}</small>`:''}${pill(x[0])}${x[1]?pill(x[1],bad.has(x[1])?'bad':'u'):''}</span>`).join('')+(bad.size?pill('⚠ mixed','bad'):'')}
   if(kind==='unit'||kind==='pick')return n[k]?pill(n[k],kind==='unit'?'a':'u'):'';
   if(kind==='tick')return '';
   const ws=kind==='chips'?(n[k+'W']||[]).map(w=>pill(w,'u')).join(''):'',v=(n[k]||'').trim();
@@ -1706,7 +1711,7 @@ function tjFold(it){const [,k,q,,,kind]=it,n=TJ.n,pill=(t,c)=>`<em class="tjp${c
 /* key details line over the paper: numbers, answer unit, trip words */
 function tjKey(){const el=$('tjKey');if(!el)return;const ns=tjNums(),mx=tjMixed(),bad=new Set(mx.flat()),u=TJ.n.unit,ws=TJ.n.tripW||[],m=(TJ.n.many||'').trim();
   el.hidden=!ns.length&&!u&&!ws.length&&!m;
-  el.innerHTML=(ns.length?ns.map(x=>`<em>${esc(x[0])}${x[1]?`<small class="${bad.has(x[1])?'bad':''}">${esc(x[1])}</small>`:''}</em>`).join(''):'')+
+  el.innerHTML=(ns.length?ns.map(x=>`<em>${x[2]?`<small class="lb">${esc(x[2])}</small>`:''}${esc(x[0])}${x[1]?`<small class="${bad.has(x[1])?'bad':''}">${esc(x[1])}</small>`:''}</em>`).join(''):'')+
     (mx.length?'<em class="bad">⚠ mixed</em>':'')+(m?`<em class="w">× ${esc(m)}</em>`:'')+ws.map(w=>`<em class="w">${esc(w)}</em>`).join('')+
     (u?`<span>Answer in <b>${esc(u)}</b></span>`:'')}
 function tjAnsHTML(){
@@ -1735,7 +1740,7 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
   const more=()=>{const b=$('tjMore');if(!b)return;const over=ti.scrollHeight>ti.clientHeight+4,hide=!over||!!TJ.closed;if(b.hidden!==hide)b.hidden=hide;
     const end=ti.scrollTop+ti.clientHeight>=ti.scrollHeight-4,t=end?'▴':'▾';if(b.textContent!==t)b.textContent=t};
   const mix=()=>{$('tjMix').innerHTML=tjMixHTML(tjMixed());tjKey()};
-  const numsDraw=()=>{$('tjNums').innerHTML=TJ.n.nums.map((x,j)=>`<span class="tjnb"><input data-j="${j}" value="${esc(x[0])}" inputmode="decimal" placeholder="0" aria-label="Number ${j+1}"><select data-j="${j}" aria-label="Unit for number ${j+1}">${TJNU.map(u=>`<option value="${u}"${u===x[1]?' selected':''}>${u||'unit'}</option>`).join('')}</select>${TJ.n.nums.length>1?`<button type="button" data-x="${j}" aria-label="Remove number ${j+1}">✕</button>`:''}</span>`).join('')+'<button type="button" class="tjadd" id="tjAddN">+ number</button>';mix()};
+  const numsDraw=()=>{$('tjNums').innerHTML=TJ.n.nums.map((x,j)=>`<span class="tjnb"><select class="lb" data-j="${j}" data-l="1" aria-label="What number ${j+1} is">${TJNL.map(l=>`<option value="${l}"${l===(x[2]||'')?' selected':''}>${l||'what?'}</option>`).join('')}</select><input data-j="${j}" value="${esc(x[0])}" inputmode="decimal" placeholder="0" aria-label="Number ${j+1}"><select data-j="${j}" aria-label="Unit for number ${j+1}">${TJNU.map(u=>`<option value="${u}"${u===x[1]?' selected':''}>${u||'unit'}</option>`).join('')}</select>${TJ.n.nums.length>1?`<button type="button" data-x="${j}" aria-label="Remove number ${j+1}">✕</button>`:''}</span>`).join('')+'<button type="button" class="tjadd" id="tjAddN">+ number</button>';mix()};
   function paint(){tj.classList.toggle('closed',!!TJ.closed);
     its.forEach((el,i)=>{const it=TJI[i],k=it[1],kind=it[5],f=tjFold(it);el.classList.toggle('on',!!TJ.t[i]);el.classList.toggle('col',col(i));
       const c=el.querySelector('.tjcl'),has=!!f||(kind==='tick'&&TJ.t[i]);c.classList.toggle('empty',!has);c.querySelector('b').textContent=TJ.t[i]?'✓':'○';
@@ -1762,11 +1767,11 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
   /* numbers: one box each with its unit */
   const nb=$('tjNums');
   nb.oninput=e=>{const j=e.target.dataset.j;if(j==null||e.target.tagName!=='INPUT')return;TJ.n.nums[j][0]=e.target.value;tjSave();mix()};
-  nb.onchange=e=>{const j=e.target.dataset.j;if(j==null)return;if(e.target.tagName==='SELECT')TJ.n.nums[j][1]=e.target.value;tjSave();paint()};
+  nb.onchange=e=>{const j=e.target.dataset.j;if(j==null)return;if(e.target.dataset.l)TJ.n.nums[j][2]=e.target.value;else if(e.target.tagName==='SELECT')TJ.n.nums[j][1]=e.target.value;tjSave();paint()};
   nb.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const j=+e.target.dataset.j;
-    if(j===TJ.n.nums.length-1&&e.target.value.trim()){TJ.n.nums.push(['','']);numsDraw()}const nx=nb.querySelector(`input[data-j="${j+1}"]`);if(nx)nx.focus();else e.target.blur()}};
+    if(j===TJ.n.nums.length-1&&e.target.value.trim()){TJ.n.nums.push(['','','']);numsDraw()}const nx=nb.querySelector(`input[data-j="${j+1}"]`);if(nx)nx.focus();else e.target.blur()}};
   nb.onclick=e=>{const x=e.target.closest('[data-x]');if(x){TJ.n.nums.splice(+x.dataset.x,1);tjSave();numsDraw();paint();return}
-    if(e.target.id==='tjAddN'){TJ.n.nums.push(['','']);tjSave();numsDraw();const l=nb.querySelectorAll('input');l[l.length-1].focus()}};
+    if(e.target.id==='tjAddN'){TJ.n.nums.push(['','','']);tjSave();numsDraw();const l=nb.querySelectorAll('input');l[l.length-1].focus()}};
   tj.querySelectorAll('.tjq').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;TJ.go[g]=TJ.go[g]?0:1;if(!TJ.go[g])TJI.forEach((it,i)=>{if(it[0]===g)TJ.fo[i]=0});tjSave();paint()});
   $('tjAll').onclick=()=>{const any=its.some((e,i)=>col(i));TJ.go=any?[1,1,1]:[0,0,0];TJ.fo=[];tjSave();paint()};
   $('tjHide').onclick=()=>{TJ.closed=1;tjSave();paint()};
@@ -1989,7 +1994,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.2',VDATE='28 Nov 2026';
+const VERSION='1.15.3',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
