@@ -386,6 +386,21 @@ body.padon .app{max-width:1180px}
 .tjyn [data-s="n"][aria-pressed="true"]{background:var(--gold);color:#2A1D00}
 .tjnew{font:700 12px var(--body);padding:6px 9px;border-radius:10px;border:2px solid var(--bad);background:var(--card);color:var(--bad);cursor:pointer}
 .tjnew.sure{background:var(--bad);color:#fff}
+.wbox.split{gap:6px}
+.wsplit{flex:0 0 40%;min-width:0;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--tj-jot,var(--gold));border-radius:14px;overflow:hidden}
+.wsh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;font:700 13px var(--body);background:color-mix(in srgb,var(--tj-jot,var(--gold)) 16%,transparent)}
+.wsh button{border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}
+.wsl{flex:1;overflow:auto;padding:2px 8px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.wsl div{font:700 20px/32px var(--hand);color:var(--soft);overflow-wrap:anywhere}
+.wsl div.on{color:var(--ink);background:color-mix(in srgb,var(--tj-jot,var(--gold)) 18%,transparent);border-radius:6px;padding:0 4px}
+.wsb{border-top:1px solid var(--line);padding:6px 8px;display:grid;gap:5px}
+.wsb small{font-size:12px;color:var(--soft)}
+.wsb small b{font:700 16px var(--hand);color:var(--ink)}
+.wsb div{display:flex;gap:5px}
+.wsb input{flex:1;min-width:0;width:0;font:700 20px var(--hand);text-align:center;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:9px;padding:2px 4px}
+.wsb button{font:700 13px var(--body);border:0;border-radius:9px;background:var(--tj-jot,var(--gold));color:#2A1D00;padding:0 10px;white-space:nowrap;cursor:pointer}
+.wwo{font:700 12px var(--body);border:2px solid var(--tj-sq,var(--blue));color:var(--tj-sq,var(--blue));background:var(--card);border-radius:8px;padding:2px 8px;white-space:nowrap;cursor:pointer;flex:none}
+@media (max-width:640px){.wbox.split{flex-wrap:wrap}.wsplit{flex:0 0 100%;max-height:170px}.wsl{max-height:64px}}
 .wsel{justify-content:flex-end;align-items:center}
 .wsel[hidden]{display:none}
 .wsel .tip{font-size:12px;font-weight:700;color:var(--soft);margin-right:auto;white-space:nowrap}
@@ -1647,7 +1662,7 @@ function wireWork(calcQ){
 }
 /* Scrap paper page: same tools, no question. Working is kept until you clear it. */
 let PADW=null;
-const PADK=['strokes','extra','jl','jc','jp','cells','lines','signs','sel','tab','sy'];
+const PADK=['strokes','extra','jl','jc','jp','split','cells','lines','signs','sel','tab','sy'];
 function padSave(){if(W.tab===0&&$('wpaper'))W.sy=$('wpaper').scrollTop;W.lsel=null;PADW={};PADK.forEach(k=>PADW[k]=W[k])}
 function openPad(){
   show('pad');$('pad').innerHTML=`<div class="tj" id="tj">${tjHTML()}<div class="tjw"><div class="tjkey" id="tjKey" hidden></div>${workHTML(true,true)}</div></div>${tjAnsHTML()}`;
@@ -1803,13 +1818,26 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
 let tjImg=()=>{};
 document.addEventListener('paste',e=>{if($('pad').hidden||!$('tjShot'))return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();tjImg(it.getAsFile())}});
 function restoreCalc(){const ci=document.querySelector('.cpad-in');if(ci&&ci.parentElement!==$('cpad'))$('cpad').appendChild(ci)}
-function wtab(t){if(W.tab===0&&$('wpaper')&&$('wpaper').querySelector('canvas'))W.sy=$('wpaper').scrollTop;W.lsel=null;W.lasso=null;W.drag=null;W.tab=t;const p=$('wpaper');$('work').dataset.t=t;
+function wtab(t){if(t===1)W.split=null;if(W.tab===0&&$('wpaper')&&$('wpaper').querySelector('canvas'))W.sy=$('wpaper').scrollTop;W.lsel=null;W.lasso=null;W.drag=null;W.tab=t;const p=$('wpaper');$('work').dataset.t=t;
   $('wtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t));
   wselShow(true);$('wscroll').hidden=t!==0;$('wkeys').hidden=!(t===1||t===2);if(t===1||t===2)$('wkeys').innerHTML=keysHTML(t);if(t!==1&&$('jword'))$('jword').hidden=true;if($('qpanel'))$('qpanel').classList.toggle('tap',t===1);
   p.classList.toggle('locked',t===0&&W.mode!=='move');restoreCalc();p.innerHTML='';p.scrollTop=0;
   if(t===0){p.append(wcv,wmore)}else if(t===1){p.innerHTML='<div class="wlines" id="wlines"></div>';drawJ()}
   else if(t===2){p.innerHTML='<p class="sqhint">Type a number, then <b>+ − × ÷</b> starts the next row. <b>=</b> draws the answer line.</p><div class="wgrid" id="wgrid"></div>';drawSq()}else{p.appendChild(document.querySelector('.cpad-in'));cshow()}
-  fitWork();if(t===0){p.scrollTop=W.sy||0;wthumb()}}
+  wsplit();fitWork();if(t===0){p.scrollTop=W.sy||0;wthumb()}}
+/* Work it out: the Jotter sum sits on the left, Squares / Scribble / Calc get the right half.
+   ↩ sends the answer back onto that Jotter line. */
+function wsplit(){const box=$('wpaper').parentElement;let sp=$('wsplit');
+  const on=W.split!=null&&!$('pad').hidden&&W.tab!==1&&W.jl[W.split]!=null;box.classList.toggle('split',on);
+  if(!on){if(sp)sp.remove();return}
+  if(!sp){sp=document.createElement('div');sp.className='wsplit';sp.id='wsplit';box.prepend(sp)}
+  sp.innerHTML=`<div class="wsh">📝 Jotter <button type="button" id="wsX" aria-label="Close the side">✕</button></div><div class="wsl">${W.jl.map((l,i)=>`<div class="${i===W.split?'on':''}">${esc(l)||'&nbsp;'}</div>`).join('')}</div>
+<div class="wsb"><small>Working out <b>${esc(W.jl[W.split])}</b></small><div><input id="wsIn" inputmode="decimal" placeholder="answer" autocomplete="off" aria-label="Answer to put in Jotter"><button type="button" id="wsGo">↩ Put in Jotter</button></div></div>`;
+  const auto=()=>{if(W.tab===2){const L=sqLayout();if(L.last!=null)return sqAnswer(L.last,L.L[L.last].st)}if(W.tab===3&&typeof TJ==='object'&&TJ&&TJ.a)return TJ.a.calc||'';return ''};
+  const i=$('wsIn');i.placeholder=auto()||'answer';
+  const go=()=>{const v=i.value.trim()||auto();if(!v){i.focus();return}const L=W.split;
+    W.jl[L]=(W.jl[L].replace(/\s*=\s*$/,'')+' = '+v).replace(/\s+/g,' ');W.jc=L;W.jp=null;wtab(1)};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};$('wsGo').onclick=go;$('wsX').onclick=()=>{W.split=null;wsplit();fitWork();if(W.tab===0)sizeCv()}}
 function wmode(m){W.mode=m;$('wtools').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));wcv.classList.toggle('move',m==='move');$('wpaper').classList.toggle('locked',m!=='move')}
 function wselShow(noFit){const on=!!W.lsel&&W.tab===0;$('wsel').hidden=!on;$('wtools').hidden=W.tab!==0||on;if(!noFit)fitWork()}
 function fitWork(){const p=$('wpaper');if(!p)return;
@@ -1909,8 +1937,9 @@ const lastNum=s=>{const m=s.match(/-?\d+(\.\d+)?(?!.*\d)/);return m?m[0]:null};
 function drawJ(){const el=$('wlines');if(!el)return;const jl=W.jl;
   const row=(l,i)=>{if(i!==W.jc)return esc(l)||'&nbsp;';const p=W.jp==null?l.length:W.jp;
     return [...l].map((c,j)=>(j===p?'<i class="jcar"></i>':'')+`<b data-p="${j}">${esc(c)}</b>`).join('')+(p>=l.length?'<i class="jcar"></i>':'')};
-  el.innerHTML=(jl.length===1&&!jl[0]?'<div class="jl hint"><span>Tap the numbers above, or use the keys</span></div>':'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${row(l,i)}</span>${n?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}</div>`}).join('');
+  el.innerHTML=(jl.length===1&&!jl[0]?'<div class="jl hint"><span>Tap the numbers above, or use the keys</span></div>':'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${row(l,i)}</span>${n&&$('pad').hidden?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}${i===W.jc&&l.trim()&&!$('pad').hidden?'<button type="button" class="wwo">⇥ Work it out</button>':''}</div>`}).join('');
   el.onclick=e=>{const b=e.target.closest('.wuse');if(b){putAns(b.dataset.n);return}
+    if(e.target.closest('.wwo')){W.split=W.jc;wtab(2);return}
     const l=e.target.closest('.jl[data-i]');
     if(l){const i=+l.dataset.i,ch=e.target.closest('b[data-p]');let p=null;
       if(ch){const r=ch.getBoundingClientRect();p=+ch.dataset.p+(e.clientX>r.left+r.width/2?1:0)}
@@ -1994,7 +2023,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.3',VDATE='28 Nov 2026';
+const VERSION='1.15.4',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){

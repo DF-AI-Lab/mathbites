@@ -32,7 +32,7 @@ Bite-size maths practice for **Functional Skills Maths Level 2**. Do 3–15 minu
 - **Calc memory**: 3 memory boxes (M1, M2, M3) along the top of the display. M+ saves the answer into the next box (oldest drops off when all 3 are full), tap a box to use it, MC clears all 3
 - **Calc answer so far**: while you type, the top of the display shows the answer so far (12+5×3 shows = 27)
 - **Jotter: tap a line**: tap any line to move the cursor there and fix it. New line ↵ adds a line just below it
-- **Version** shows under the logo (v1.15.3)
+- **Version** shows under the logo (v1.15.4)
 - **Get it wrong → see the formula**: the formula card for that topic pops up
 - **Calculator mode**: a compact on-screen calculator with π, x², √, xʸ and (−) for minus numbers. Its "Put in answer" button drops the result into the box
 - Every question is random each time, with friendly numbers
