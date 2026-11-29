@@ -238,7 +238,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .jl span{flex:1;min-width:0;overflow-wrap:anywhere}
 .jl[data-i]{cursor:text}
 .jl.hint span{color:var(--soft);font-size:22px}
-.jl.cur span::after{content:"";display:inline-block;width:2px;height:24px;background:var(--gold);margin-left:3px;vertical-align:middle;animation:wblink 1s steps(1) infinite}
+.jcar{display:inline-block;width:2px;height:24px;background:var(--gold);margin:0 1px;vertical-align:middle;animation:wblink 1s steps(1) infinite}
 @keyframes wblink{50%{opacity:0}}
 .wuse{flex:none;font:700 11px var(--body);background:var(--good);color:#fff;border:0;border-radius:999px;padding:4px 9px}
 .wgrid{display:grid;grid-template-columns:repeat(9,1fr);padding:6px}
@@ -382,7 +382,8 @@ body.padon .app{padding-block:8px}
 .dock .ans{margin-top:8px}
 .shake{animation:wshake .35s}
 @keyframes wshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){.jl.cur span::after,.shake{animation:none}}
+.jl b{font-weight:inherit}
+@media (prefers-reduced-motion:reduce){.jcar,.shake{animation:none}}
 /* ---------- name, progress, weak topics ---------- */
 .hello{margin:-8px 0 18px}
 .hello h2{font-family:var(--display);font-size:24px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
@@ -1576,7 +1577,7 @@ function tapKeys(el,fn){
   el.onclick=e=>{if(e.detail!==0)return;const b=e.target.closest('button');if(b)fn(b)};
 }
 const shake=el=>{if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
-const WC=9,WR=14,W={tab:0,strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,cells:[],sel:0};
+const WC=9,WR=14,W={tab:0,strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,jp:null,cells:[],sel:0};
 const WK=['7','8','9','+','−','⌫','4','5','6','×','÷','=','1','2','3','0','.','→'];
 const WKS=['7','8','9','+','−','⌫','4','5','6','×','÷','=','1','2','3','0','.','carry'];
 const KL={'⌫':'Delete','→':'Next square','−':'Minus','×':'Times','÷':'Divide','=':'Draw the answer line','carry':'Carry a number'};
@@ -1602,7 +1603,7 @@ function wrapNums(el){
     f.innerHTML=esc(n.nodeValue).replace(/\d[\d,]*(?:\.\d+)?/g,m=>`<span class="tn" data-n="${m.replace(/,/g,'')}">${m}</span>`);n.replaceWith(...f.childNodes)});
 }
 function wireWork(calcQ){
-  Object.assign(W,{strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1,sy:0,lsel:null,lasso:null,drag:null});wcv.classList.remove('move');
+  Object.assign(W,{strokes:[],cur:null,mode:'pen',extra:0,jl:[''],jc:0,jp:null,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1,sy:0,lsel:null,lasso:null,drag:null});wcv.classList.remove('move');
   const qp=$('qpanel');if(qp){if(!qp.querySelector('.tn'))wrapNums(qp.querySelector('.q'));
   qp.onclick=e=>{const t=e.target.closest('.tn');if(t&&W.tab===1)jot(' '+t.dataset.n+' ')}}
   $('wtabs').onclick=e=>{const b=e.target.closest('button');if(b)wtab(+b.dataset.t)};
@@ -1619,7 +1620,7 @@ function wireWork(calcQ){
 }
 /* Scrap paper page: same tools, no question. Working is kept until you clear it. */
 let PADW=null;
-const PADK=['strokes','extra','jl','jc','cells','lines','signs','sel','tab','sy'];
+const PADK=['strokes','extra','jl','jc','jp','cells','lines','signs','sel','tab','sy'];
 function padSave(){if(W.tab===0&&$('wpaper'))W.sy=$('wpaper').scrollTop;W.lsel=null;PADW={};PADK.forEach(k=>PADW[k]=W[k])}
 function openPad(){
   show('pad');$('pad').innerHTML=`<div class="tj" id="tj">${tjHTML()}<div class="tjw">${workHTML(true,true)}</div></div>${tjAnsHTML()}`;
@@ -1712,7 +1713,7 @@ function tjWire(){const tj=$('tj'),ti=$('tji'),its=[...tj.querySelectorAll('.tji
   const nb=$('tjNew');let arm;
   nb.onclick=()=>{if(!nb.classList.contains('sure')){nb.classList.add('sure');nb.textContent='Tap again to clear';arm=setTimeout(()=>{nb.classList.remove('sure');nb.textContent='New question'},3000);return}
     clearTimeout(arm);nb.classList.remove('sure');nb.textContent='New question';TJ=tjNew(TJ.closed);tjSave();
-    Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
+    Object.assign(W,{strokes:[],extra:0,sy:0,lsel:null,jl:[''],jc:0,jp:null,cells:Array.from({length:WC*WR},()=>({v:'',c:''})),lines:[],signs:{},carry:false,free:false,sel:WC-1});PADW=null;
     ti.scrollTop=0;paintShot();paint();wtab(W.tab)};
   paintShot();paint()}
 let tjImg=()=>{};
@@ -1791,11 +1792,14 @@ wcv.onpointerup=wcv.onpointercancel=()=>{
     W.lsel=got.size?got:null;wselShow();redrawCv();return}
   if(W.cur){W.strokes.push(W.cur);W.cur=null;redrawCv()}};
 function putAns(n){const i=$('typeIn');if(!i||i.disabled)return;i.value=n;i.dispatchEvent(new Event('input'))}
-function jot(k){const jl=W.jl,L=W.jc=Math.min(W.jc||0,jl.length-1);
-  if(k==='↵'){jl.splice(L+1,0,'');W.jc=L+1}
-  else if(k==='⌫'){if(jl[L].length)jl[L]=jl[L].replace(/\s*.\s*$/,'');else if(jl.length>1){jl.splice(L,1);W.jc=Math.max(0,L-1)}}
-  else if(k==='clear'){W.jl=[''];W.jc=0}else if(k==='space')jl[L]+=' ';
-  else jl[L]=(jl[L]+(/[0-9.]/.test(k)||k.startsWith(' ')?k:' '+k+' ')).replace(/\s+/g,' ').replace(/^ /,'');
+/* W.jp = caret place inside the line (null = end). Tap a letter to move it there. */
+function jot(k){const jl=W.jl,L=W.jc=Math.min(W.jc||0,jl.length-1),ln=jl[L],P=W.jp==null?ln.length:Math.min(W.jp,ln.length),a=ln.slice(0,P),b=ln.slice(P);
+  const at=(x,y)=>{const t=(x+'\u0001'+y).replace(/\s+/g,' ').replace(/^ /,'');const i=t.indexOf('\u0001');jl[L]=t.slice(0,i)+t.slice(i+1);W.jp=i};
+  if(k==='↵'){jl[L]=a.replace(/\s+$/,'');jl.splice(L+1,0,b.replace(/^\s+/,''));W.jc=L+1;W.jp=0}
+  else if(k==='⌫'){if(a.length)at(a.replace(/\s*.\s*$/,''),b);else if(L>0){const p=jl[L-1].length;jl[L-1]+=(p&&b?' ':'')+b;jl.splice(L,1);W.jc=L-1;W.jp=p}}
+  else if(k==='clear'){W.jl=[''];W.jc=0;W.jp=null}else if(k==='space')at(a+' ',b);
+  else at(a+(/[0-9.]/.test(k)||k.startsWith(' ')?k:' '+k+' '),b);
+  if(W.jp!=null&&W.jp>=W.jl[W.jc].length)W.jp=null;
   drawJ();jcurView()}
 /* keep the selected line in view; the last line scrolls right to the bottom */
 function jcurView(){const p=$('wpaper'),c=$('wlines')&&$('wlines').querySelector('.jl.cur');if(!p||!c)return;
@@ -1804,9 +1808,20 @@ function jcurView(){const p=$('wpaper'),c=$('wlines')&&$('wlines').querySelector
   if(cr.top<pr.top)p.scrollTop-=pr.top-cr.top+4;else if(cr.bottom>pr.bottom)p.scrollTop+=cr.bottom-pr.bottom+4}
 const lastNum=s=>{const m=s.match(/-?\d+(\.\d+)?(?!.*\d)/);return m?m[0]:null};
 function drawJ(){const el=$('wlines');if(!el)return;const jl=W.jl;
-  el.innerHTML=(jl.length===1&&!jl[0]?'<div class="jl hint"><span>Tap the numbers above, or use the keys</span></div>':'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${esc(l)||'&nbsp;'}</span>${n?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}</div>`}).join('');
+  const row=(l,i)=>{if(i!==W.jc)return esc(l)||'&nbsp;';const p=W.jp==null?l.length:W.jp;
+    return [...l].map((c,j)=>(j===p?'<i class="jcar"></i>':'')+`<b data-p="${j}">${esc(c)}</b>`).join('')+(p>=l.length?'<i class="jcar"></i>':'')};
+  el.innerHTML=(jl.length===1&&!jl[0]?'<div class="jl hint"><span>Tap the numbers above, or use the keys</span></div>':'')+jl.map((l,i)=>{const n=lastNum(l);return `<div class="jl${i===W.jc?' cur':''}" data-i="${i}"><span>${row(l,i)}</span>${n?`<button type="button" class="wuse" data-n="${n}">use ${n} ↑</button>`:''}</div>`}).join('');
   el.onclick=e=>{const b=e.target.closest('.wuse');if(b){putAns(b.dataset.n);return}
-    const l=e.target.closest('.jl[data-i]');if(l&&+l.dataset.i!==W.jc){W.jc=+l.dataset.i;drawJ()}}}
+    const l=e.target.closest('.jl[data-i]');
+    if(l){const i=+l.dataset.i,ch=e.target.closest('b[data-p]');let p=null;
+      if(ch){const r=ch.getBoundingClientRect();p=+ch.dataset.p+(e.clientX>r.left+r.width/2?1:0)}
+      else if(i===W.jc){/* tapped beside the words: nearest gap by x */
+        for(const x of l.querySelectorAll('b[data-p]')){const r=x.getBoundingClientRect();if(e.clientX<r.left+r.width/2){p=+x.dataset.p;break}}}
+      W.jc=i;W.jp=p;if(W.jp!=null&&W.jp>=jl[i].length)W.jp=null;drawJ();return}
+    /* tapped empty paper below: add lines down to there */
+    const ls=el.querySelectorAll('.jl[data-i]'),last=ls[ls.length-1];if(!last)return;
+    const n=Math.floor((e.clientY-last.getBoundingClientRect().bottom)/38)+1;
+    if(n>0){if(jl.length===1&&!jl[0]){W.jc=0}else{for(let k=0;k<n;k++)jl.push('');W.jc=jl.length-1}W.jp=null;drawJ()}}}
 /* Squares = column maths: numbers push in from the right so units line up.
    '=' draws a double line under the row; the row below is the answer row,
    filled right to left. Carry puts a small slanted digit in the current square. */
@@ -1880,7 +1895,7 @@ addEventListener('resize',()=>fitWork());
 if(document.fonts)document.fonts.ready.then(()=>fitWork());
 
 /* ---------- settings ---------- */
-const VERSION='1.15.0',VDATE='28 Nov 2026';
+const VERSION='1.15.1',VDATE='28 Nov 2026';
 function autoTs(){const w=innerWidth,h=innerHeight;return h<640||w<360?.78:h<760||w<400?.85:.92}
 function applyTs(){const f={small:.85,normal:1,large:1.15}[st.ts]||autoTs();document.documentElement.style.setProperty('--ts',f);if($('play')&&!$('play').hidden)requestAnimationFrame(fitWork)}
 function openSettings(){
